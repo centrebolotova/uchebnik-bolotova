@@ -1,12 +1,8 @@
 <!doctype html>
-<html lang="ru">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Урок 1 — итоговый вариант</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Урок 1. Цель системы — учебник «Система Болотова»</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Тропа снаружи (путь из 16 уроков с замками), книга внутри (спокойная страница урока). Цвета и шрифты сайта centerbolotova.ru. */
 :root{
   --bg:#FFFFFF; --wbg:#FFF8FB; --ink:#2A1620; --muted:#7A6570; --line:#EEDDE5;
   --accent:#C0306F; --accent-soft:#FCEFF5; --on-accent:#FFFFFF; --deep:#5A1C3A;
@@ -24,13 +20,13 @@
   --good:#6BCB8B; --good-soft:#18291E; --bad:#FF8A78; --bad-soft:#3A1D1A; --sun:#F6C445; color-scheme:dark}
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+img{max-width:100%}[hidden]{display:none!important}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
 a{color:var(--accent)}
-
-/* --- путь --- */
-.put-hero{background:var(--accent-soft);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:36px}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.put-hero{background:var(--accent-soft);padding-block:36px}
 .put-hero .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center}
 .put-hero .ey{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .put-hero h1{font-family:var(--serif);font-size:clamp(34px,5.4vw,56px);margin:10px 0 12px}
@@ -43,51 +39,46 @@ a{color:var(--accent)}
 @media (max-width:700px){.put-hero .in{grid-template-columns:1fr}.put-hero .pic{order:-1}.put-hero img{width:120px;height:120px}.put-hero .who{text-align:left}}
 .put{max-width:980px;margin:0 auto;padding-block:36px 72px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
 @media (max-width:820px){.put{grid-template-columns:1fr}}
-.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;position:relative}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .node{display:flex;align-items:center;gap:16px;cursor:default}
 .node:nth-child(4n+2){padding-left:70px}.node:nth-child(4n+3){padding-left:130px}.node:nth-child(4n+4){padding-left:70px}
 @media (max-width:560px){.node:nth-child(n){padding-left:0}}
 .dot{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--sans);font-variant-numeric:tabular-nums;background:var(--line);color:var(--muted);position:relative}
 .lbl{display:flex;flex-direction:column;font-size:15px;line-height:1.3}
-.lbl b{font-weight:600}
-.lbl small{font-size:13px;color:var(--muted)}
+.lbl b{font-weight:600}.lbl small{font-size:13px;color:var(--muted)}
 .node.lock .lbl{color:var(--muted)}
 .node.lock .dot::after{content:"";position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6570' stroke-width='2.4'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px var(--bg)}
 .node.done .dot{background:var(--accent);color:var(--on-accent)}
 .node.done small{color:var(--good)}
-.node.cur{cursor:pointer}
+.node.go{cursor:pointer}
 .node.cur .dot{background:var(--bg);color:var(--accent);box-shadow:0 0 0 4px var(--accent),0 0 0 12px color-mix(in srgb,var(--accent) 16%,transparent)}
 .node.cur b{color:var(--accent)}
 .node.open .dot{background:var(--bg);color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
 @media (prefers-reduced-motion:no-preference){.node.cur .dot{animation:pl 2.4s ease-in-out infinite}}
 @keyframes pl{50%{box-shadow:0 0 0 4px var(--accent),0 0 0 18px color-mix(in srgb,var(--accent) 6%,transparent)}}
 .part{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;padding:8px 0 0}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);display:flex;flex-direction:column;gap:14px}
+.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
 .card{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--wbg)}
 .card .ey{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .card h3{font-family:var(--serif);font-size:24px}
 .card ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
-.card .btn{text-align:center;text-decoration:none}
 .card p{margin:0;font-size:14px;color:var(--muted)}
-
-/* --- урок --- */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.card .peek{font-size:13px;text-align:center}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;font-size:14px}
-.top a{text-decoration:none;font-weight:600}
-.top span{color:var(--muted)}
+.top a{text-decoration:none;font-weight:600}.top span{color:var(--muted)}
 .rprog{height:3px;background:var(--line)}.rprog i{display:block;height:100%;width:0;background:var(--accent)}
-.cover{max-width:1120px;margin:0 auto;padding-block:48px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.cover{max-width:1120px;margin:0 auto;padding-block:48px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
 .cover .ey{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .cover h1{font-family:var(--serif);font-size:clamp(42px,7vw,80px);line-height:1;margin:8px 0 14px}
 .cover p{color:var(--muted);font-size:18px;margin:0;max-width:56ch}
 .cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .cover .meta span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px}
-.cover img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 25%}
-@media (max-width:640px){.cover{grid-template-columns:1fr}.cover img{display:none}}
+.cover img{width:240px;height:240px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:6px solid var(--accent-soft);box-shadow:0 24px 50px -24px rgba(90,28,58,.55)}
+@media (max-width:640px){.cover{grid-template-columns:1fr}.cover img{width:120px;height:120px;order:-1}}
 .book{max-width:1120px;margin:0 auto;padding-block:24px 80px;display:grid;grid-template-columns:220px minmax(0,700px);gap:64px;justify-content:center}
 @media (max-width:960px){.book{grid-template-columns:minmax(0,700px)}.toc{display:none}}
-.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;font-size:14px}
+.toc{position:sticky;top:76px;align-self:start;font-size:14px}
 .toc p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
 .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .toc a{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:6px 8px;border-radius:8px;color:var(--muted);text-decoration:none;line-height:1.3}
@@ -98,14 +89,15 @@ article section{padding-top:28px}
 .sh{display:flex;flex-direction:column;gap:6px;padding:40px 0 18px;border-top:1px solid var(--line);margin-bottom:6px}
 article section:first-child .sh{border-top:0;padding-top:8px}
 .se{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.sh h2{font-family:var(--serif);font-size:clamp(30px,4.4vw,42px)}
+.sh h2{font-family:var(--serif);font-size:clamp(34px,5.2vw,52px)}
 .sm{font-size:13px;color:var(--muted)}
 article p{font-family:var(--serif);font-size:19px;line-height:1.7;margin:0 0 18px}
 article p.lead{font-family:var(--sans);font-size:18px;color:var(--muted)}
 article .sh+p:not(.lead)::first-letter,article .sh+p.lead+p::first-letter{float:left;font:700 64px/.82 var(--serif);padding:6px 10px 0 0;color:var(--accent)}
-article h3{font-family:var(--sans);font-size:21px;font-weight:600;margin:34px 0 12px}
+article h3{font-family:var(--sans);font-size:24px;font-weight:600;margin:34px 0 12px}
 article p.big{font-size:23px;line-height:1.45;color:var(--deep);border-left:3px solid var(--accent);padding-left:18px;margin:28px 0}
 article .w p{font-family:var(--sans)}
+@media (min-width:1100px){article .w{margin-left:-40px;margin-right:-40px}}
 .testbox{margin-top:48px;border:2px solid var(--accent);border-radius:20px;padding:24px;background:var(--wbg)}
 .testbox>h2{font-family:var(--serif);font-size:32px;margin-bottom:6px}
 .testbox>p{font-family:var(--sans)!important;font-size:16px!important;color:var(--muted);margin:0 0 18px!important}
@@ -280,49 +272,146 @@ article .w p{font-family:var(--sans)}
 .chk-o button:disabled{cursor:default}
 .chk .chk-e{font:15px/1.5 var(--sans)!important;color:var(--ink);margin:0!important}
 .chk .chk-e b{color:var(--accent)}
+/* Живые картинки урока 2 — поверх общих стилей урока 1 (../урок-01/виджеты.css). Только токены. */
+article ul{font-family:var(--serif);font-size:18px;line-height:1.6;margin:0 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+article p.do{font-family:var(--sans);font-size:16px;line-height:1.55;background:var(--good-soft);border-radius:12px;padding:14px 16px;color:var(--ink)}
+article p.do b{color:var(--good)}
+article p.warn{font-family:var(--sans);font-size:15px;line-height:1.55;background:var(--bad-soft);border-radius:12px;padding:14px 16px;color:var(--ink)}
+article p.warn b{color:var(--bad)}
 
+/* тень */
+.sh-svg{width:100%;height:auto;display:block}
+.sh-wall{fill:var(--line)}
+.sh-lamp circle{fill:var(--sun)}.sh-lamp path{stroke:var(--muted);stroke-width:4;fill:none;stroke-linecap:round}
+.sh-beam{fill:var(--sun);opacity:.14}
+.sh-obj rect{fill:var(--accent);transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+.sh-obj text,.sh-shadow text{font:600 14px var(--sans);fill:var(--on-accent)}
+.sh-obj{transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+.sh-shadow rect{fill:var(--ink);opacity:.78;transition:fill .4s}
+.sh-shadow{transition:opacity .9s .3s,transform .3s}
+.w-shadow.gone .sh-obj{transform:translateY(160px);opacity:0}
+.w-shadow.gone .sh-shadow{opacity:0}
+.w-shadow.paint .sh-shadow rect{fill:var(--accent)}
+.w-shadow.saw .sh-shadow{animation:saw .5s 2}
+@keyframes saw{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-/* из «Атласа»: большое фото, широкие картинки, крупные заголовки */
-.cover{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.cover img{width:240px;height:240px;border:6px solid var(--accent-soft);box-shadow:0 24px 50px -24px rgba(90,28,58,.55)}
-@media (max-width:640px){.cover img{display:block;width:120px;height:120px;order:-1}}
-.sh h2{font-size:clamp(34px,5.2vw,52px)}
-article h3{font-size:24px}
-@media (min-width:1100px){article .w{margin-left:-40px;margin-right:-40px}}
-</style>
+/* кишка */
+.gut-rows{display:flex;flex-direction:column;gap:12px}
+.gut-row{display:grid;grid-template-columns:80px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:15px}
+.gut-row .val{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.gut-row .track{height:22px;border-radius:11px}
+.g-all{display:block;height:100%;width:var(--v);border-radius:11px;background:var(--accent);position:relative;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.g-barrel{position:absolute;right:0;top:0;height:100%;width:var(--v);border-radius:11px;background:repeating-linear-gradient(45deg,var(--acid) 0 8px,color-mix(in srgb,var(--acid) 60%,var(--wbg)) 8px 16px)}
+.w-gut.wait .g-all{width:0}
+.c-barrel{background:var(--acid)}
 
+/* цепочка причин */
+.cz-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cz-btns button{font:600 14px/1.3 var(--sans);text-align:left;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+.cz-btns button.on{border-color:var(--bad);background:var(--bad-soft)}
+.cz-btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cz-chain{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cz-chain span{font:600 13px var(--sans);padding:8px 12px;border-radius:999px;background:var(--good-soft);color:var(--good);border:1.5px solid var(--good);transition:all .35s}
+.cz-chain span.hit{background:var(--bad);color:var(--on-accent);border-color:var(--bad);transform:scale(1.08)}
+.cz-chain i{width:14px;height:2px;background:var(--line);display:block}
+.cz-info p{margin:0 0 6px;font-size:14px;color:var(--ink)}
+.cz-info .cz-fix{color:var(--good)}
+.cz-info b{font-weight:600}
+
+/* пять правил */
+.rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;counter-reset:r}
+.rl li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}
+.rl li:hover{transform:translateY(-3px);border-color:var(--accent)}
+.rl b{font-size:15px;color:var(--ink)}
+.rl b::before{counter-increment:r;content:"Правило " counter(r) " · ";color:var(--accent);font-weight:600}
+.rl em{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.rl span{font-size:13px;color:var(--muted);line-height:1.45}
+
+/* сортировка */
+.sort-list{display:flex;flex-direction:column;gap:6px}
+.srt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;border:1px solid var(--line);transition:background .3s,border-color .3s}
+.srt .it{font-size:15px;color:var(--ink)}
+.srt .bt{display:flex;gap:6px}
+.srt button{font:13px var(--sans);border:1.5px solid var(--line);background:var(--wbg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.srt button:hover:not(:disabled){border-color:var(--accent)}
+.srt button:disabled{cursor:default;opacity:.5}
+.srt button.pick{opacity:1}
+.srt.r{border-color:var(--good);background:var(--good-soft)}
+.srt.x{border-color:var(--bad);background:var(--bad-soft)}
+.srt .res{font-size:13px;font-weight:600}
+.srt.r .res{color:var(--good)}.srt.x .res{color:var(--bad)}
+
+/* кровь и лимфа */
+.ly-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ly{border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.ly b{font-size:16px;color:var(--ink)}
+.ly span{font-size:12px;color:var(--muted)}
+.ly em{font-style:normal;font-size:13px;font-weight:600}
+.ly-blood em{color:var(--bad)}.ly-blood.ok em{color:var(--good)}
+.ly-lymph em{color:var(--good)}.ly-lymph.low em{color:var(--bad)}
+.ly-tube{height:46px;border-radius:23px;background:var(--line);position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;padding:0 12px}
+.ly-blood .ly-tube i{width:16px;height:16px;border-radius:50%;background:var(--bad);display:block;transition:all .6s}
+.ly-blood:not(.ok) .ly-tube i{margin-right:-6px}
+.ly-blood.ok .ly-tube{gap:18px}.ly-blood.ok .ly-tube i{background:var(--accent);width:13px;height:13px}
+@media (prefers-reduced-motion:no-preference){.ly-blood.ok .ly-tube i{animation:flow 1.6s linear infinite}}
+@keyframes flow{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.ly-tube .salt{width:10px;height:10px;background:var(--wbg);border:2px solid var(--muted);transform:rotate(45deg);display:block;transition:all .6s}
+.ly-tube .salt.out{transform:translateY(-40px) rotate(45deg);opacity:0}
+.ly-tube .salt.in{animation:born .6s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:520px){.ly-cols{grid-template-columns:1fr}}
+
+/* три этапа */
+.cy{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.cy-st{flex:1 1 150px;border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px;transition:all .4s;position:relative}
+.cy-st b{font-size:15px;color:var(--ink)}
+.cy-st span{font-size:12px;color:var(--muted)}
+.cy-st.cur{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.cy-st.off{opacity:.4;text-decoration:line-through}
+.cy-ar{align-self:center;color:var(--muted);font-size:20px}
+@media (max-width:600px){.cy-ar{display:none}}
+
+/* масла */
+.oils{display:flex;flex-direction:column;gap:6px}
+.oils button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:15px/1.3 var(--sans);color:var(--ink)}
+.oils button:hover,.oils button.on{border-color:var(--accent)}
+.oils button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.oils b{font-weight:500}
+.oils em{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.v-ok{background:var(--good-soft);color:var(--good)}.v-mid{background:color-mix(in srgb,var(--acid) 20%,var(--wbg));color:var(--ink)}.v-no{background:var(--bad-soft);color:var(--bad)}
+</style></head><body>
 <div id="v-put">
   <div class="put-hero gut"><div class="in">
     <div>
       <div class="ey">Учебник по системе Болотова</div>
-      <h1>Система Болотова — 16 уроков</h1>
+      <h1>Система Болотова — 17 уроков</h1>
       <p>Как устроено тело по Болотову и что делать каждый день: от желудка до болезней по системам тела. Читаете урок, проходите тест — открывается следующий.</p>
-      <div class="stats"><div><b data-s-done>0 из 16</b>уроков пройдено</div><div><b>15</b>вопросов в тесте</div><div><b>12</b>для зачёта</div></div>
+      <div class="stats"><div><b data-s-done>0 из 17</b>уроков пройдено</div><div><b>15</b>вопросов в тесте</div><div><b>12</b>для зачёта</div></div>
     </div>
     <div class="pic"><img src="data:image/webp;base64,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" alt="Борис Васильевич Болотов"><div class="who">Борис Васильевич Болотов</div></div>
   </div></div>
   <div class="put gut">
     <ol class="path">
-      <li class="part">Основа системы</li><li class="node" data-n="1"><span class="dot">1</span><span class="lbl"><b>Цель системы</b><small></small></span></li><li class="node" data-n="2"><span class="dot">2</span><span class="lbl"><b>Откуда болезни</b><small></small></span></li>
-      <li class="part">Инструменты и правила</li><li class="node" data-n="3"><span class="dot">3</span><span class="lbl"><b>Инструменты и правила 1–4</b><small></small></span></li><li class="node" data-n="4"><span class="dot">4</span><span class="lbl"><b>Правило 5 и Бальзам</b><small></small></span></li><li class="node" data-n="5"><span class="dot">5</span><span class="lbl"><b>Соль и квасы</b><small></small></span></li><li class="node" data-n="6"><span class="dot">6</span><span class="lbl"><b>Квашение и горечи</b><small></small></span></li><li class="node" data-n="7"><span class="dot">7</span><span class="lbl"><b>Еда, порядок, парность</b><small></small></span></li><li class="node" data-n="8"><span class="dot">8</span><span class="lbl"><b>Баня, ванна, кожа</b><small></small></span></li><li class="node" data-n="9"><span class="dot">9</span><span class="lbl"><b>Продукты и свой день</b><small></small></span></li>
-      <li class="part">Болезни по системам тела</li><li class="node" data-n="10"><span class="dot">10</span><span class="lbl"><b>Пищеварение</b><small></small></span></li><li class="node" data-n="11"><span class="dot">11</span><span class="lbl"><b>Сахар и обмен</b><small></small></span></li><li class="node" data-n="12"><span class="dot">12</span><span class="lbl"><b>Сердце и сосуды</b><small></small></span></li><li class="node" data-n="13"><span class="dot">13</span><span class="lbl"><b>Почки и суставы</b><small></small></span></li><li class="node" data-n="14"><span class="dot">14</span><span class="lbl"><b>Кожа и нервы</b><small></small></span></li><li class="node" data-n="15"><span class="dot">15</span><span class="lbl"><b>Лёгкие, женское и мужское, зубы, глаза</b><small></small></span></li>
-      <li class="part">Итог</li><li class="node" data-n="16"><span class="dot">16</span><span class="lbl"><b>Почему не как в больнице</b><small></small></span></li>
+      <li class="part">Основа системы</li><li class="node" data-n="1"><span class="dot">1</span><span class="lbl"><b>Цель системы</b><small></small></span></li><li class="node" data-n="2"><span class="dot">2</span><span class="lbl"><b>Откуда болезни</b><small></small></span></li><li class="node" data-n="3"><span class="dot">3</span><span class="lbl"><b>Что мешает телу обновляться</b><small></small></span></li>
+      <li class="part">Инструменты и правила</li><li class="node" data-n="4"><span class="dot">4</span><span class="lbl"><b>Инструменты и правила 1–4</b><small></small></span></li><li class="node" data-n="5"><span class="dot">5</span><span class="lbl"><b>Правило 5 и Бальзам</b><small></small></span></li><li class="node" data-n="6"><span class="dot">6</span><span class="lbl"><b>Соль и квасы</b><small></small></span></li><li class="node" data-n="7"><span class="dot">7</span><span class="lbl"><b>Квашение и горечи</b><small></small></span></li><li class="node" data-n="8"><span class="dot">8</span><span class="lbl"><b>Еда, порядок, парность</b><small></small></span></li><li class="node" data-n="9"><span class="dot">9</span><span class="lbl"><b>Баня, ванна, кожа</b><small></small></span></li><li class="node" data-n="10"><span class="dot">10</span><span class="lbl"><b>Продукты и свой день</b><small></small></span></li>
+      <li class="part">Болезни по системам тела</li><li class="node" data-n="11"><span class="dot">11</span><span class="lbl"><b>Пищеварение</b><small></small></span></li><li class="node" data-n="12"><span class="dot">12</span><span class="lbl"><b>Сахар и обмен</b><small></small></span></li><li class="node" data-n="13"><span class="dot">13</span><span class="lbl"><b>Сердце и сосуды</b><small></small></span></li><li class="node" data-n="14"><span class="dot">14</span><span class="lbl"><b>Почки и суставы</b><small></small></span></li><li class="node" data-n="15"><span class="dot">15</span><span class="lbl"><b>Кожа и нервы</b><small></small></span></li><li class="node" data-n="16"><span class="dot">16</span><span class="lbl"><b>Лёгкие, женское и мужское, зубы, глаза</b><small></small></span></li>
+      <li class="part">Итог</li><li class="node" data-n="17"><span class="dot">17</span><span class="lbl"><b>Почему не как в больнице</b><small></small></span></li>
     </ol>
     <aside class="side">
-      <div class="card">
+      <div class="card" data-card>
         <span class="ey" data-c-ey>Сейчас</span>
         <h3>Урок 1. Цель системы</h3>
         <ul><li>Цель системы — не стареть</li><li>Почему всё начинается с желудка</li><li>Почему именно кислота</li><li>Цепочка из пяти звеньев</li></ul>
         <p>≈ 18 минут чтения · тест 15 вопросов</p>
+        <p data-lock hidden>Урок откроется после зачёта по уроку 0.</p>
         <a class="btn" href="#urok" data-c-btn>Начать урок</a>
+        <a class="peek" href="#urok" data-peek hidden>Посмотреть урок без теста</a>
       </div>
       <div class="card"><p><b style="color:var(--ink)">Как это работает.</b> Урок открывается после зачёта по предыдущему: 12 правильных ответов из 15. После каждого ответа — пояснение. Не сдали — перечитываете и пробуете снова.</p></div>
     </aside>
   </div>
 </div>
-
 <div id="v-urok" hidden>
-  <div class="top"><div class="in gut"><a href="#put">← Все уроки</a><span>Урок 1 из 16</span><span data-left>≈ 18 мин</span></div><div class="rprog"><i data-rp></i></div></div>
+  <div class="top"><div class="in gut"><a href="#put">← Все уроки</a><span>Урок 1 из 17</span><span data-left>≈ 18 мин</span></div><div class="rprog"><i data-rp></i></div></div>
   <div class="cover gut">
     <div><div class="ey">Урок 1 · Основа системы</div><h1>Цель системы</h1>
       <p>Почему Болотов считал старость долей старых клеток, почему всё начинается с желудка и какая цепочка ведёт от еды к болезни.</p>
@@ -513,7 +602,7 @@ article h3{font-size:24px}
   <div class="w-head"><b>Что делать с сегодняшнего дня</b><span>отметьте, что уже делаете</span></div>
   <label><input type="checkbox" id="todo-1"><span>К каждой еде — кислое и острое к мясу (горчица, хрен)</span></label>
   <label><input type="checkbox" id="todo-2"><span>Через 30 минут после еды — щепотка соли на язык</span></label>
-  <label><input type="checkbox" id="todo-3"><span>При изжоге — ещё морковный жмых: до 3 столовых ложек шариками утром натощак, не запивая</span></label>
+  <label><input type="checkbox" id="todo-3"><span>При изжоге — ещё морковный жмых: до 3 столовых ложек шариками утром натощак, не запивая; стакан тёплой воды — через 20–30 минут, завтрак — примерно через час</span></label>
   <label><input type="checkbox" id="todo-4"><span>С первого дня — после ванны или бани обтереть тело солью; за 1,5–2 часа до неё — Бальзам с едой</span></label>
   <label><input type="checkbox" id="todo-5"><span>Перемен ждать по порядку: органы, сосуды, кожа последней</span></label>
   <label><input type="checkbox" id="todo-6"><span>Таблетки от изжоги сами не отменять — убирать постепенно вместе с тем, кто их назначил</span></label>
@@ -524,7 +613,6 @@ article h3{font-size:24px}
     </article>
   </div>
 </div>
-
 <script>/* Живые картинки урока и тест. Цвета берёт из CSS-переменных оболочки. */
 (function(){
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -697,48 +785,246 @@ window.BolotovQuiz=function(root,data,onDone){
     })});
     root.querySelector('[data-next]').addEventListener('click',function(){i++;if(i<qs.length)q();else res()});
   }
-  function res(){var pass=score>=data.pass;
+  function res(){var pass=score>=data.pass,nx=data.next;
     root.innerHTML='<div class="qres"><div class="score">'+score+'<small> из '+qs.length+'</small></div>'+
-      (pass?'<p><b>Зачёт.</b> Урок 2 «Откуда болезни» откроется, как только появится на сайте.</p>':'<p>Для зачёта нужно '+data.pass+'. Перечитайте, что не получилось, и попробуйте ещё раз — урок 2 откроется после зачёта.</p>')+
+      (pass?'<p><b>Зачёт.</b> '+(nx?'Урок '+(data.num+1)+' «'+nx.title+'» '+(nx.url?'открыт.':'откроется, как только появится на сайте.'):'Следующий урок откроется, как только появится на сайте.')+'</p>':'<p>Для зачёта нужно '+data.pass+'. Перечитайте, что не получилось, и попробуйте ещё раз — урок '+(data.num+1)+' откроется после зачёта.</p>')+
       (wrong.length?'<ul>'+wrong.map(function(k){return '<li>'+qs[k].q.replace(/ Ответ спрятан под «\?»/,'')+'</li>'}).join('')+'</ul>':'')+
-      '<div style="display:flex;gap:10px;flex-wrap:wrap">'+(pass?'<button type="button" class="btn" data-go>К пути по урокам</button>':'')+'<button type="button" class="btn ghost" data-again>Пройти ещё раз</button></div></div>';
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">'+(pass?(nx&&nx.url?'<a class="btn" href="'+nx.url+'">К уроку '+(data.num+1)+' →</a><button type="button" class="btn ghost" data-go>К пути по урокам</button>':'<button type="button" class="btn" data-go>К пути по урокам</button>'):'')+'<button type="button" class="btn ghost" data-again>Пройти ещё раз</button></div></div>';
     root.querySelector('[data-again]').addEventListener('click',function(){i=0;score=0;wrong=[];q()});
     var go=root.querySelector('[data-go]');if(go)go.addEventListener('click',function(){onDone&&onDone('go')});
-    var best=store('bolotov-l1')||0;if(score>best)store('bolotov-l1',score);
+    var key='bolotov-l'+data.num,best=store(key)||0;if(score>best)store(key,score);
     onDone&&onDone('result',score,pass);
   }
   q();
 };
 requestAnimationFrame(loop);
 })();
+
+/* Живые картинки урока 2. Свои мелкие помощники — общий файл урока 1 держит свои внутри себя. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+var anims=[];
+function loop(t){anims.forEach(function(a){if(a.vis)a.f(t)});requestAnimationFrame(loop)}
+function animate(el,f){var a={f:f,vis:true};anims.push(a);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){a.vis=e[0].isIntersecting}).observe(el);return a}
+function segs(w,attr,cb){var bs=w.querySelectorAll('.seg button');bs.forEach(function(b){b.addEventListener('click',function(){
+  bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');cb(b.dataset[attr])})})}
+
+/* тень */
+document.querySelectorAll('.w-shadow').forEach(function(w){
+  var cap=w.querySelector('[data-cap]');
+  var t={paint:'Покрасили тень — она другого цвета, но никуда не делась. Так лечат название болезни.',
+         saw:'Пилим тень — она дрожит и остаётся на месте. Так убирают признак, а причина стоит.',
+         remove:'Убрали то, что отбрасывает тень, — и тени нет. «Не лечите никакие болезни… Занимайтесь устранением причин».'};
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    var a=b.dataset.act;w.classList.remove('paint','saw','gone');void w.offsetWidth;
+    w.classList.add(a==='remove'?'gone':a);cap.textContent=t[a];
+    w.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});
+    if(a==='remove')setTimeout(function(){},0)})});
+});
+
+/* кишка: полосы растут, когда видны */
+document.querySelectorAll('.w-gut').forEach(function(w){
+  if(RM||!('IntersectionObserver' in window))return;
+  if(w.getBoundingClientRect().top<innerHeight)return;
+  w.classList.add('wait');
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.remove('wait');io.disconnect()}},{threshold:.4});io.observe(w);
+});
+
+/* брожение */
+document.querySelectorAll('.w-ferment').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),r=rng(5);
+  var mode='raw',bub=[],bac=[],last=0;
+  for(var i=0;i<14;i++)bac.push({x:60+r()*600,y:90+r()*70,ph:r()*6});
+  var caps={raw:'Сырое приходит со всеми сахарами разом: бактерии сбраживают их бурно — отсюда газы и вздутие.',
+            kvas:'Квашеное уже переброжено в банке: бактерии сделали эту работу заранее, и пучит меньше.'};
+  function set(m){mode=m;cap.textContent=caps[m];bub=[]}
+  segs(w,'mode',set);set('raw');
+  function draw(t){
+    var line=css('--line'),acc=css('--accent'),acid=css('--acid'),mut=css('--muted'),ink=css('--ink');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=line;x.globalAlpha=.5;x.beginPath();x.roundRect?x.roundRect(20,60,W-40,H-80,40):x.rect(20,60,W-40,H-80);x.fill();x.globalAlpha=1;
+    x.fillStyle=mut;x.font='600 13px '+css('--sans');x.fillText('толстая кишка',30,48);
+    var rate=mode==='raw'?80:700, sz=mode==='raw'?[6,14]:[3,5];
+    if(!RM&&t-last>rate){last=t;var b=bac[Math.floor(r()*bac.length)];bub.push({x:b.x,y:b.y,r:sz[0]+r()*(sz[1]-sz[0]),v:mode==='raw'?1.6+r()*1.5:.5})}
+    bub=bub.filter(function(b){b.y-=b.v;b.x+=Math.sin(b.y/12)*.6;if(b.y<64)return false;
+      x.strokeStyle=acid;x.lineWidth=2;x.globalAlpha=.85;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.stroke();x.globalAlpha=1;return true});
+    bac.forEach(function(b){var wob=Math.sin(t/300+b.ph)*(mode==='raw'?3:1);x.fillStyle=acc;x.beginPath();
+      x.ellipse?x.ellipse(b.x+wob,b.y,9,5,b.ph,0,7):x.arc(b.x,b.y,6,0,7);x.fill()});
+    if(mode==='raw'){x.fillStyle=ink;x.font='600 13px '+css('--sans');x.fillText('газы',W-80,48)}
+  }
+  if(RM){for(var k=0;k<20;k++)bub.push({x:80+k*30,y:80+(k%5)*14,r:mode==='raw'?9:4,v:0});draw(0)}else animate(cv,draw);
+});
+
+/* холод и тепло */
+document.querySelectorAll('.w-heat').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),r=rng(9);
+  var mode='warm',k=1,cells=[],blobs=[];
+  for(var i=0;i<46;i++)cells.push({x:r()*W,o:r()*2-1,s:.6+r()*.8});
+  for(var j=0;j<7;j++)blobs.push({x:70+j*95,top:j%2===0,s:0});
+  var caps={cold:'На холоде сосуд сжимается, давление растёт, кровь густеет. По Болотову, тело ещё и строит лишние клетки — ими «обрастают» сосуды.',
+            warm:'В тепле, по Болотову, всё идёт обратно: лишние клетки разбираются. Поэтому после каждого переохлаждения — горячая ванна, баня или сауна.'};
+  function set(m){mode=m;cap.textContent=caps[m]}
+  segs(w,'mode',set);set('warm');
+  function draw(){
+    var target=mode==='cold'?0:1;k+=(target-k)*.04;
+    var half=28+k*28,cy=H/2+8,bad=css('--bad'),acc=css('--accent'),old=css('--old'),wall=css('--organ-edge'),org=css('--organ'),ink=css('--ink');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=org;x.fillRect(0,cy-half-10,W,(half+10)*2);
+    x.fillStyle=css('--wbg');x.fillRect(0,cy-half,W,half*2);
+    x.globalAlpha=.25;x.fillStyle=mode==='cold'?bad:acc;x.fillRect(0,cy-half,W,half*2);x.globalAlpha=1;
+    x.strokeStyle=wall;x.lineWidth=3;x.beginPath();x.moveTo(0,cy-half);x.lineTo(W,cy-half);x.moveTo(0,cy+half);x.lineTo(W,cy+half);x.stroke();
+    blobs.forEach(function(b){b.s+=((mode==='cold'?1:0)-b.s)*.03;if(b.s<.03)return;x.fillStyle=old;x.beginPath();
+      x.arc(b.x,b.top?cy-half:cy+half,14*b.s,0,7);x.fill()});
+    var speed=RM?0:(.6+k*2.4);
+    cells.forEach(function(c){c.x+=speed*c.s;if(c.x>W+10)c.x=-10;var y=cy+c.o*(half-12);
+      x.fillStyle=mode==='cold'?bad:acc;x.beginPath();x.arc(c.x,y,mode==='cold'?7:5.5,0,7);x.fill()});
+    x.fillStyle=ink;x.font='600 13px '+css('--sans');x.fillText(mode==='cold'?'кровь густеет, сосуд сжат':'кровь течёт свободно',16,22);
+  }
+  if(RM){k=1;draw()}else animate(cv,draw);
+});
+
+/* сгущает / разжижает */
+document.querySelectorAll('.w-sort').forEach(function(w){
+  var rows=w.querySelectorAll('.srt'),score=w.querySelector('[data-score]'),done=0,ok=0;
+  rows.forEach(function(row){row.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    var right=b.dataset.v===row.dataset.ans;done++;if(right)ok++;
+    row.classList.add(right?'r':'x');row.querySelectorAll('button').forEach(function(x){x.disabled=true});b.classList.add('pick');
+    var s=document.createElement('span');s.className='res';s.textContent=right?'верно':(row.dataset.ans==='g'?'сгущает':'разжижает');
+    row.querySelector('.bt').appendChild(s);
+    score.textContent='Отмечено '+done+' из '+rows.length+(done===rows.length?' · верно '+ok:'');
+  })})});
+});
+
+/* причины на цепочке */
+document.querySelectorAll('.w-causes').forEach(function(w){
+  var D=[{p:'zp',bad:'белок недоварен, привратник открыт, пепсина мало',fix:'соль и кислое к еде — сильный желудок'},
+         {p:'k',bad:'яды гниения уходят в кровь',fix:'квашеное, кислая среда в кишке'},
+         {p:'bo',bad:'сосуды сжимаются, кровь густеет; по Болотову — лишние клетки в органах и на сосудах',fix:'тепло: ванна, баня'},
+         {p:'b',bad:'сюда сходятся все сбои выше',fix:'вода, тепло, кислое к еде, без крепкого спиртного'}];
+  var bs=w.querySelectorAll('.cz-btns button'),pills=w.querySelectorAll('.cz-chain span');
+  function pick(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i)});
+    pills.forEach(function(p){p.classList.toggle('hit',D[i].p.indexOf(p.dataset.p)>=0)});
+    w.querySelector('[data-bad]').textContent=D[i].bad;w.querySelector('[data-fix]').textContent=D[i].fix}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});pick(0);
+});
+
+/* кровь и лимфа */
+document.querySelectorAll('.w-lymph').forEach(function(w){
+  var tube=w.querySelector('[data-salt]'),blood=w.querySelector('.ly-blood'),lymph=w.querySelector('.ly-lymph'),cap=w.querySelector('[data-cap]'),salts=[];
+  for(var i=0;i<8;i++){var s=document.createElement('i');s.className='salt';tube.appendChild(s);salts.push(s)}
+  var acid=false;
+  function lymphState(){var n=salts.filter(function(s){return !s.classList.contains('out')}).length;
+    lymph.classList.toggle('low',n<5);w.querySelector('[data-lymph]').textContent=n<5?'соли мало — защита слабеет':'соли много'}
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    var s=b.dataset.s;
+    if(s==='sweat'){salts.forEach(function(x,k){if(k%4!==0)setTimeout(function(){x.className='salt out'},RM?0:k*80)});
+      setTimeout(lymphState,RM?0:700);cap.textContent='С потом из лимфы уходит соль. «А догадаться сольку вернуть в лимфу мы не можем».'}
+    if(s==='acid'){acid=true;blood.classList.add('ok');w.querySelector('[data-blood]').textContent='кислая — не густеет';
+      cap.textContent='Сначала закислить: Бальзам с едой за 1,5–2 часа до ванны или бани. Кислое работает в желудке и кишке, и кровь, по Болотову, не густеет.'}
+    if(s==='salt'){if(!acid){cap.textContent='Порядок у Максима Болотова строгий: «прежде чем засаливаться… необходимо организм закислить». Нажмите сначала «Закислить».';return}
+      salts.forEach(function(x,k){if(x.classList.contains('out'))setTimeout(function(){x.className='salt in'},RM?0:k*80)});
+      setTimeout(lymphState,RM?0:700);cap.textContent='После ванны, когда пот закончился, мокрое тело обтирают мелкой солью и не смывают: распаренная кожа пропускает соль в лимфу.'}
+  })});
+});
+
+/* три этапа */
+document.querySelectorAll('.w-cycle').forEach(function(w){
+  var st={},cap=w.querySelector('[data-cap]'),timer=null,order=['acid','tea','acid2'],pos=0,start='acid';
+  w.querySelectorAll('.cy-st').forEach(function(e){st[e.dataset.st]=e});
+  var caps={acid:'Где главное — слабый желудок и давление, сначала 1–2 месяца кислого, а чай потом. Дальше по кругу: месяц чаёв, месяц кислого.',
+            tea:'Где соли уже осели — камни, подагра, болезнь Бехтерева, соли в суставах, — начинают с «щелочных» чаёв: месяц без кислого, потом месяц кислого, и так несколько раз.',
+            none:'При сужении сосудов и при больных венах «щелочных» чаёв нет — только кислое к еде.'};
+  function paint(){order.forEach(function(k,i){st[k].classList.toggle('cur',i===pos)})}
+  function set(m){start=m;cap.textContent=caps[m];clearInterval(timer);
+    st.tea.classList.toggle('off',m==='none');
+    if(m==='none'){order.forEach(function(k){st[k].classList.remove('cur')});st.acid.classList.add('cur');st.acid2.classList.add('cur');return}
+    pos=m==='tea'?1:0;paint();
+    if(!RM)timer=setInterval(function(){pos=(pos+1)%3;paint()},1800)}
+  segs(w,'start',set);set('acid');
+});
+
+/* капсула */
+document.querySelectorAll('.w-capsule').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]');
+  var mode='daily',day=0,th=2,hist=[],lastT=0;
+  var caps={daily:'Капсула нарастает каждый день — и каждый день её снимают. Поэтому Бальзам пьют «систематически»: курс не меньше 2 месяцев, дальше можно постоянно.',
+            rare:'Раз в неделю — капсула за неделю успевает нарасти, а снимают её реже, чем она растёт.',
+            none:'Без Бальзама капсула, по Болотову, нарастает каждый день и запирает клетку — «не дают им правильно размножаться».'};
+  function set(m){mode=m;day=0;th=2;hist=[];cap.textContent=caps[m]}
+  segs(w,'mode',set);set('daily');
+  function draw(t){
+    if(!RM&&t-lastT>420){lastT=t;day++;th+=1.6;var dose=mode==='daily'||(mode==='rare'&&day%7===0);if(dose)th=Math.max(2,th-(mode==='daily'?1.6:6));
+      th=Math.min(th,46);hist.push(th);if(hist.length>60){hist.shift()}if(day>120)set(mode)}
+    var acc=css('--accent'),old=css('--old'),ink=css('--ink'),mut=css('--muted'),line=css('--line'),good=css('--good');
+    x.clearRect(0,0,W,H);
+    var cx=150,cy=H/2;
+    x.fillStyle=old;x.globalAlpha=.85;x.beginPath();x.arc(cx,cy,50+th,0,7);x.fill();x.globalAlpha=1;
+    for(var k=0;k<th*1.4;k++){var a=k*2.4,rr=50+((k*7)%Math.max(1,th));x.fillStyle=mut;x.fillRect(cx+Math.cos(a)*rr-2,cy+Math.sin(a)*rr-2,4,4)}
+    x.fillStyle=acc;x.beginPath();x.arc(cx,cy,50,0,7);x.fill();x.fillStyle=css('--wbg');x.beginPath();x.arc(cx+8,cy-6,14,0,7);x.fill();
+    x.fillStyle=ink;x.font='600 13px '+css('--sans');x.fillText('клетка',cx-22,cy+80+Math.min(th,30)*.4);
+    var gx=320,gy=30,gw=W-gx-20,gh=H-70;
+    x.strokeStyle=line;x.lineWidth=1;x.strokeRect(gx,gy,gw,gh);
+    x.fillStyle=mut;x.font='12px '+css('--sans');x.fillText('толщина капсулы по дням',gx,gy-10);x.fillText('день '+day,gx,gy+gh+20);
+    x.strokeStyle=mode==='daily'?good:css('--bad');x.lineWidth=2.5;x.beginPath();
+    hist.forEach(function(v,i){var X=gx+i/59*gw,Y=gy+gh-(v/46)*gh;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+  }
+  if(RM){hist=[2,3,4,3,2,3,2];draw(0)}else animate(cv,draw);
+});
+
+/* масла */
+document.querySelectorAll('.w-oil').forEach(function(w){
+  var T=['Животный жир Болотов советовал для жарки: при жарке он стойче растительных масел. Жарить — преимущественно на нём.',
+         'Оливковое так не сцепляется и олифы не даёт, при жарке окисляется мало. На нём можно жарить иногда — когда квасы не идут курсом.',
+         'Рафинированное подсолнечное — в крайнем случае, один раз и не до дыма. На одном масле дважды не жарят.',
+         'Нерафинированное подсолнечное и кукурузное не греют. Липкий налёт на сковороде после подсолнечного — начало той же олифы.',
+         'Из льняного варят олифу: на воздухе оно окисляется и застывает плёнкой сильнее всех. Его не греют.'];
+  var bs=w.querySelectorAll('.oils button'),cap=w.querySelector('[data-cap]');
+  bs.forEach(function(b,i){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});cap.textContent=T[i]})});
+});
+
+/* что делать */
+document.querySelectorAll('.w-todo input[id^="todo2-"]').forEach(function(c){
+  var k='bolotov-'+c.id;try{c.checked=!!JSON.parse(localStorage.getItem(k))}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem(k,JSON.stringify(c.checked))}catch(e){}})});
+
+requestAnimationFrame(loop);
+})();
 </script>
 <script>
 (function(){
-var QUIZ={"num": 1, "title": "Цель системы", "sections": ["cel-ne-staret", "zheludok", "pochemu-kislota", "cepochka"], "pass": 12, "questions": [{"q": "Что такое старость, по Болотову?", "options": ["Износ органов, который не остановить", "Нехватка гормонов", "Когда старых клеток в органах слишком много, а новым некуда встать", "Шлаки, которые копятся в кишке"], "correct": 2, "explanation": "Старость — это доля старых клеток. Значит, старость можно отодвинуть: восстановить уборку старых клеток — и тело снова обновляется."}, {"q": "Сколько старых клеток в теле к 50 годам, по замерам Болотова?", "options": ["Не больше 1 %", "7–10 %", "40–50 %", "Около 90 %"], "correct": 2, "explanation": "До года — не больше 1 %, к 10 годам — 7–10 %, к 50 — 40–50 %. Задача системы — сдвинуть эту долю обратно."}, {"q": "Кто, по Болотову, убирает старые клетки?", "options": ["Пепсин — фермент желудочного сока", "Печень", "Почки", "Кишечные бактерии"], "correct": 0, "explanation": "Пепсин. Часть его уходит из желудка в кровь — ещё «спящим» — и разносится по телу."}, {"q": "Где, по Болотову, пепсин «просыпается» и разбирает старые клетки?", "options": ["Везде, где течёт кровь", "Там, где ткань закислена: в очагах повреждения и воспаления", "Только в кишке", "Только в коже"], "correct": 1, "explanation": "В кислом. Очаги воспаления кислые — там пепсин разбирает старые и повреждённые клетки, а молодые не трогает."}, {"q": "Почему Болотов был против «очищений»?", "options": ["Они слишком дорогие", "Тело не надо чистить — надо растворить старые, отмершие клетки", "Они вредят печени", "Они помогают только молодым"], "correct": 1, "explanation": "Старость — не грязь, а старые клетки. Их надо «эффективнее растворить», и тогда на их место встанут новые."}, {"q": "Что в теле обновляется быстрее всего?", "options": ["Кости", "Сердце", "Кожа", "Слизистая желудка и кишки"], "correct": 3, "explanation": "То, что встречается с едой. Потом кровь, печень — до месяца, сердце — до 3 месяцев, кожа — до полугода, медленнее всех — хрящи и сухожилия, до года. Поэтому результат приходит за недели и месяцы."}, {"q": "В каком порядке, по Болотову, ждать перемен, когда тело начало обновляться?", "options": ["Кожа → сосуды → органы", "Органы → сосуды → кожа", "Сосуды → кожа → органы", "Всё меняется сразу"], "correct": 1, "explanation": "Сначала органы, потом сосуды, кожа — последней. Ждать сначала гладкой кожи — значит бросить на полпути."}, {"q": "Почему любое лечение у Болотова начинается с желудка — даже если болит сустав или сердце?", "options": ["Новые клетки тело строит из съеденного, а разбирает еду первым желудок", "Желудок болит у всех", "Сустав и сердце лечат отдельно", "Так проще всего"], "correct": 0, "explanation": "Как работает желудок, так работает и всё тело: слабый желудок пропускает недоваренное — и клеткам не из чего строиться."}, {"q": "Что даёт привратнику — клапану на выходе из желудка — сигнал закрыться?", "options": ["Вода", "Кислая порция еды, попавшая в кишку", "Желчь", "Сладкое"], "correct": 1, "explanation": "Кислая порция, попав в кишку, велит привратнику закрыться — и желудок придерживает следующую порцию, пока не доварит её."}, {"q": "Откуда, по Болотову, берётся изжога?", "options": ["От лишней кислоты в желудке", "От острой еды", "Желчь попадает в желудок, бурлит и выбрасывает кислоту в пищевод", "От слабых зубов"], "correct": 2, "explanation": "Кислоты мало — привратник открыт, желчь и щелочной сок идут в желудок и пенятся с кислотой, как сода с уксусом."}, {"q": "Кому, по Болотову, нужна система?", "options": ["Только тем, у кого болит живот", "Каждому: с возрастом желудок даёт меньше сока у всех", "Только пожилым", "Только тем, кто пьёт таблетки"], "correct": 1, "explanation": "Желудок слабеет с возрастом у всех — «особенно после 25–30 лет». Поэтому система нужна не только тому, у кого уже болит."}, {"q": "Болотов говорил: «фотоны создали флору, а электроны — фауну». Что он имел в виду?", "options": ["Растения живут светом, а животные — «сжиганием» еды", "Растения и животные сделаны из света", "Электричество полезно для здоровья", "Животным нужно больше солнца"], "correct": 0, "explanation": "Растение на свету делает сахар. Животная клетка «сжигает» еду: электроны из неё уходят на кислород — поэтому мы дышим."}, {"q": "Какой вывод — одно из пяти правил — Болотов сделал из того, что кислое для тела своё, а гниль и микробы — чужое?", "options": ["Пить больше воды", "Есть больше сырых овощей", "Чистить кишку", "Кислое к каждой еде и квашеное"], "correct": 3, "explanation": "Кислое для тела своё, а гниению и микробам в кислом не жить. Поэтому квашеное и хранится всю зиму."}, {"q": "Что восстанавливает кишку, когда в ней гниение?", "options": ["Баня", "Квашеное и квасы", "Соль после еды", "Горечи"], "correct": 1, "explanation": "Брожение сделано заранее, в банке, — и кислоты брожения подавляют гниение в кишке."}, {"q": "Какое главное правило выходит из цепочки пяти звеньев?", "options": ["Лечат название болезни", "Лечат не название болезни, а то место, где цепочка нарушена", "Лечат только то, что болит", "Лечат всё сразу"], "correct": 1, "explanation": "Поэтому при больном суставе Болотов начинал с желудка, а при давлении — с кишки и почек."}]};
+var QUIZ={"num": 1, "title": "Цель системы", "sections": ["cel-ne-staret", "zheludok", "pochemu-kislota", "cepochka"], "pass": 12, "questions": [{"q": "Что такое старость, по Болотову?", "options": ["Износ органов, который не остановить", "Нехватка гормонов", "Когда старых клеток в органах слишком много, а новым некуда встать", "Шлаки, которые копятся в кишке"], "correct": 2, "explanation": "Старость — это доля старых клеток. Значит, старость можно отодвинуть: восстановить уборку старых клеток — и тело снова обновляется."}, {"q": "Сколько старых клеток в теле к 50 годам, по замерам Болотова?", "options": ["Не больше 1 %", "7–10 %", "40–50 %", "Около 90 %"], "correct": 2, "explanation": "До года — не больше 1 %, к 10 годам — 7–10 %, к 50 — 40–50 %. Задача системы — сдвинуть эту долю обратно."}, {"q": "Кто, по Болотову, убирает старые клетки?", "options": ["Пепсин — фермент желудочного сока", "Печень", "Почки", "Кишечные бактерии"], "correct": 0, "explanation": "Пепсин. Часть его уходит из желудка в кровь — ещё «спящим» — и разносится по телу."}, {"q": "Где, по Болотову, пепсин «просыпается» и разбирает старые клетки?", "options": ["Везде, где течёт кровь", "Там, где ткань закислена: в очагах повреждения и воспаления", "Только в кишке", "Только в коже"], "correct": 1, "explanation": "В кислом. Очаги воспаления кислые — там пепсин разбирает старые и повреждённые клетки, а молодые не трогает."}, {"q": "Почему Болотов был против «очищений»?", "options": ["Они слишком дорогие", "Тело не надо чистить — надо растворить старые, отмершие клетки", "Они вредят печени", "Они помогают только молодым"], "correct": 1, "explanation": "Старость — не грязь, а старые клетки. Их надо «эффективнее растворить», и тогда на их место встанут новые."}, {"q": "Что в теле обновляется быстрее всего?", "options": ["Кости", "Сердце", "Кожа", "Слизистая желудка и кишки"], "correct": 3, "explanation": "То, что встречается с едой. Потом кровь, печень — до месяца, сердце — до 3 месяцев, кожа — до полугода, медленнее всех — хрящи и сухожилия, до года. Поэтому результат приходит за недели и месяцы."}, {"q": "В каком порядке, по Болотову, ждать перемен, когда тело начало обновляться?", "options": ["Кожа → сосуды → органы", "Органы → сосуды → кожа", "Сосуды → кожа → органы", "Всё меняется сразу"], "correct": 1, "explanation": "Сначала органы, потом сосуды, кожа — последней. Ждать сначала гладкой кожи — значит бросить на полпути."}, {"q": "Почему любое лечение у Болотова начинается с желудка — даже если болит сустав или сердце?", "options": ["Новые клетки тело строит из съеденного, а разбирает еду первым желудок", "Желудок болит у всех", "Сустав и сердце лечат отдельно", "Так проще всего"], "correct": 0, "explanation": "Как работает желудок, так работает и всё тело: слабый желудок пропускает недоваренное — и клеткам не из чего строиться."}, {"q": "Что даёт привратнику — клапану на выходе из желудка — сигнал закрыться?", "options": ["Вода", "Кислая порция еды, попавшая в кишку", "Желчь", "Сладкое"], "correct": 1, "explanation": "Кислая порция, попав в кишку, велит привратнику закрыться — и желудок придерживает следующую порцию, пока не доварит её."}, {"q": "Откуда, по Болотову, берётся изжога?", "options": ["От лишней кислоты в желудке", "От острой еды", "Желчь попадает в желудок, бурлит и выбрасывает кислоту в пищевод", "От слабых зубов"], "correct": 2, "explanation": "Кислоты мало — привратник открыт, желчь и щелочной сок идут в желудок и пенятся с кислотой, как сода с уксусом."}, {"q": "Кому, по Болотову, нужна система?", "options": ["Только тем, у кого болит живот", "Каждому: с возрастом желудок даёт меньше сока у всех", "Только пожилым", "Только тем, кто пьёт таблетки"], "correct": 1, "explanation": "Желудок слабеет с возрастом у всех — «особенно после 25–30 лет». Поэтому система нужна не только тому, у кого уже болит."}, {"q": "Болотов говорил: «фотоны создали флору, а электроны — фауну». Что он имел в виду?", "options": ["Растения живут светом, а животные — «сжиганием» еды", "Растения и животные сделаны из света", "Электричество полезно для здоровья", "Животным нужно больше солнца"], "correct": 0, "explanation": "Растение на свету делает сахар. Животная клетка «сжигает» еду: электроны из неё уходят на кислород — поэтому мы дышим."}, {"q": "Какой вывод — одно из пяти правил — Болотов сделал из того, что кислое для тела своё, а гниль и микробы — чужое?", "options": ["Пить больше воды", "Есть больше сырых овощей", "Чистить кишку", "Кислое к каждой еде и квашеное"], "correct": 3, "explanation": "Кислое для тела своё, а гниению и микробам в кислом не жить. Поэтому квашеное и хранится всю зиму."}, {"q": "Что восстанавливает кишку, когда в ней гниение?", "options": ["Баня", "Квашеное и квасы", "Соль после еды", "Горечи"], "correct": 1, "explanation": "Брожение сделано заранее, в банке, — и кислоты брожения подавляют гниение в кишке."}, {"q": "Какое главное правило выходит из цепочки пяти звеньев?", "options": ["Лечат название болезни", "Лечат не название болезни, а то место, где цепочка нарушена", "Лечат только то, что болит", "Лечат всё сразу"], "correct": 1, "explanation": "Поэтому при больном суставе Болотов начинал с желудка, а при давлении — с кишки и почек."}], "next": {"title": "Откуда болезни", "url": "urok-2.html"}},N=1,READY={"1": "index.html", "2": "urok-2.html", "3": "urok-3.html"},MINS=18,TITLES=["Цель системы", "Откуда болезни", "Что мешает телу обновляться", "Инструменты и правила 1–4", "Правило 5 и Бальзам", "Соль и квасы", "Квашение и горечи", "Еда, порядок, парность", "Баня, ванна, кожа", "Продукты и свой день", "Пищеварение", "Сахар и обмен", "Сердце и сосуды", "Почки и суставы", "Кожа и нервы", "Лёгкие, женское и мужское, зубы, глаза", "Почему не как в больнице"];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function best(k){return store('bolotov-l'+k)||0}
+function passed(k){return best(k)>=12}
 var vp=document.getElementById('v-put'),vu=document.getElementById('v-urok');
 function paint(){
-  var best=store('bolotov-l1')||0,pass=best>=QUIZ.pass;
-  document.querySelectorAll('.node').forEach(function(n){var k=+n.dataset.n,s=n.querySelector('small');n.className='node';
-    if(k===1){n.classList.add(pass?'done':'cur');s.textContent=pass?'Тест: '+best+' из 15':(best?'Лучший результат: '+best+' из 15 — нужно 12':'Начните отсюда')}
-    else if(k===2&&pass){n.classList.add('open');s.textContent='Открыт · скоро на сайте'}
-    else{n.classList.add('lock');s.textContent=k===2?'Откроется после теста урока 1':''}});
-  document.querySelector('[data-s-done]').textContent=(pass?1:0)+' из 16';
-  document.querySelector('[data-c-ey]').textContent=pass?'Пройден':'Сейчас';
-  document.querySelector('[data-c-btn]').textContent=pass?'Перечитать урок':'Начать урок';
+  var curSet=false,done=0;
+  document.querySelectorAll('.node').forEach(function(n){var k=+n.dataset.n,s=n.querySelector('small');n.className='node';n.onclick=null;
+    var avail=k===1||passed(k-1),url=READY[k];
+    if(passed(k)){done++;n.classList.add('done');s.textContent='Тест: '+best(k)+' из 15'}
+    else if(avail&&url&&!curSet){curSet=true;n.classList.add('cur');s.textContent=best(k)?'Лучший результат: '+best(k)+' из 15 — нужно 12':(k===1?'Начните отсюда':'Открыт')}
+    else if(avail){n.classList.add('open');s.textContent=url?'Открыт':'Открыт · скоро на сайте'}
+    else{n.classList.add('lock');s.textContent=(k-1>=1&&(k-1===1||passed(k-2)))?'Откроется после теста урока '+(k-1):''}
+    if(url&&(avail||passed(k))){n.classList.add('go');n.onclick=function(){if(k===N)location.hash='urok';else location.href=url}}});
+  document.querySelector('[data-s-done]').textContent=done+' из '+TITLES.length;
+  var open=N===1||passed(N-1),card=document.querySelector('[data-card]');
+  card.querySelector('[data-c-ey]').textContent=passed(N)?'Пройден':(open?'Сейчас':'Пока закрыт');
+  var btn=card.querySelector('[data-c-btn]'),peek=card.querySelector('[data-peek]'),lock=card.querySelector('[data-lock]');
+  if(open){btn.textContent=passed(N)?'Перечитать урок':'Начать урок';btn.href='#urok';peek.hidden=true;lock.hidden=true}
+  else{btn.textContent='К уроку '+(N-1);btn.href=READY[N-1]||'#';peek.hidden=false;lock.hidden=false}
 }
 function route(){var h=location.hash.slice(1);var urok=h&&h!=='put';vp.hidden=urok;vu.hidden=!urok;
   if(!urok){paint();window.scrollTo(0,0)}else if(h==='urok')window.scrollTo(0,0)}
-document.querySelector('.node[data-n="1"]').addEventListener('click',function(){location.hash='urok'});
 window.addEventListener('hashchange',route);route();
 BolotovQuiz(document.querySelector('[data-quiz]'),QUIZ,function(ev){if(ev==='go')location.hash='put'});
-var rp=document.querySelector('[data-rp]'),art=document.querySelector('article'),links=[].slice.call(document.querySelectorAll('.toc a'));
-var left=document.querySelector('[data-left]');
+var rp=document.querySelector('[data-rp]'),art=document.querySelector('article'),links=[].slice.call(document.querySelectorAll('.toc a')),left=document.querySelector('[data-left]');
 addEventListener('scroll',function(){if(vu.hidden)return;var r=art.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  rp.style.width=(p*100)+'%';left.textContent=p>.97?'тест':'≈ '+Math.max(1,Math.round(18*(1-p)))+' мин';
+  rp.style.width=(p*100)+'%';left.textContent=p>.97?'тест':'≈ '+Math.max(1,Math.round(MINS*(1-p)))+' мин';
   var cur=null;links.forEach(function(a){var s=document.getElementById(a.dataset.sec);if(s&&s.getBoundingClientRect().top<160)cur=a});
   links.forEach(function(a){a.classList.toggle('on',a===cur)})},{passive:true});
 })();
 </script>
-
-</html>
+</body></html>
