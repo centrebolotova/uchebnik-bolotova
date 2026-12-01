@@ -9,11 +9,9 @@
   --acid:#E8962A; --old:#BBA9B1; --bile:#B5B020; --organ:#F7DCE7; --organ-edge:#C98AA5;
   --good:#2F8A4C; --good-soft:#E6F4EA; --bad:#C2412D; --bad-soft:#FBE8E4; --sun:#F2B33D;
   --sans:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'PT Serif',Georgia,'Times New Roman',serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#170D12; --wbg:#20131A; --ink:#F4E8EE; --muted:#B79EAA; --line:#3A2430; --accent:#E35A93; --accent-soft:#2E1823;
-  --on-accent:#FFFFFF; --deep:#F3D9E5; --acid:#F2A94A; --old:#6E5862; --bile:#D2CC4A; --organ:#4A2333; --organ-edge:#9A5674;
-  --good:#6BCB8B; --good-soft:#18291E; --bad:#FF8A78; --bad-soft:#3A1D1A; --sun:#F6C445; color-scheme:dark}}
+/* Сайт всегда светлый, даже при тёмной теме телефона (Евгений 01.12.2026) — тёмная тема по системе убрана */
 :root[data-theme="dark"]{
   --bg:#170D12; --wbg:#20131A; --ink:#F4E8EE; --muted:#B79EAA; --line:#3A2430; --accent:#E35A93; --accent-soft:#2E1823;
   --on-accent:#FFFFFF; --deep:#F3D9E5; --acid:#F2A94A; --old:#6E5862; --bile:#D2CC4A; --organ:#4A2333; --organ-edge:#9A5674;
