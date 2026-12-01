@@ -116,6 +116,11 @@ article .w p{font-family:var(--sans)}
 @keyframes tap{50%{transform:scale(1.04);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 18%,transparent)}}
 .w.int .seg button,.w.int .cz-btns button,.w.int .oils button,.w.int .srt button{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--bg);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 25%,transparent)}
 .w.int .seg button:hover,.w.int .cz-btns button:hover,.w.int .oils button:hover{border-color:var(--accent)}
+/* нажатая кнопка — залита цветом и с галочкой, чтобы было видно, что выбрано (Ира 01.12) */
+.w.int .seg button.on,.w.int .oils button.on,.w.int .srt button.pick{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.w.int .cz-btns button.on{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--bad) 70%,transparent)}
+.w.int .seg button.on b,.w.int .seg button.on span,.w.int .oils button.on *{color:var(--on-accent)!important}
+.w.int .seg button.on b::before,.w.int .cz-btns button.on::before{content:"✓ ";font-weight:700}
 /* памятка */
 .memo{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:10px;font:18px/1.5 var(--sans)}
 .memo li::marker{color:var(--accent);font-weight:700}
@@ -1003,6 +1008,8 @@ function route(){var h=location.hash.slice(1);var urok=h&&h!=='put';vp.hidden=ur
   if(!urok){paint();window.scrollTo(0,0)}else if(h==='urok')window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 document.querySelectorAll('.w.int').forEach(function(w){w.addEventListener('click',function(e){if(e.target.closest('button'))w.classList.add('touched')})});
+/* «Две крови»: шаги идут по очереди — пройденный шаг остаётся залитым */
+document.querySelectorAll('.w-lymph .seg button').forEach(function(b){b.addEventListener('click',function(){b.classList.add('on')})});
 function wrap(c,s,maxW){var out=[],line='';s.split(' ').forEach(function(w){var t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out}
 document.querySelectorAll('.w-memo').forEach(function(m){
   var title=m.querySelector('.w-head b').textContent,items=[].map.call(m.querySelectorAll('.memo li'),function(li){return li.textContent});
