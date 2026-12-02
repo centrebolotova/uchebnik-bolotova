@@ -603,6 +603,49 @@ article p.warn b{color:var(--bad)}
 .rm-card b{display:block;font-size:18px;margin-bottom:4px}
 .rm-card p{margin:6px 0 0!important;font:15px/1.5 var(--sans)!important;color:var(--muted)}
 @keyframes rmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nb-row{display:flex;align-items:center;gap:14px;font:600 16px var(--sans);color:var(--ink)}
+.nb-meter{flex:1;height:22px;border-radius:11px;background:var(--line);overflow:hidden}
+.nb-meter i{display:block;height:100%;width:100%;border-radius:11px;background:linear-gradient(90deg,var(--acid),var(--bad));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+/* Живые картинки урока 17. */
+.ps-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ps-stage svg{width:100%;height:auto}
+.ps-seat{fill:var(--line)}.ps-stool{fill:var(--accent);opacity:0;transition:opacity .4s}
+.ps-body circle{fill:var(--organ);stroke:var(--organ-edge);stroke-width:3}
+.ps-body path{fill:none;stroke:var(--organ-edge);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.ps-gut{fill:none;stroke:var(--bad);stroke-width:7;stroke-linecap:round;transition:stroke .6s}
+.w-posture.st .ps-stool{opacity:1}.w-posture.st .ps-gut{stroke:var(--good)}
+.ps-note{margin:0!important;font:16px/1.5 var(--sans)!important;color:var(--ink)}
+@media (max-width:520px){.ps-stage{grid-template-columns:1fr}}
+/* Живые картинки урока 18. */
+.og-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:end}
+.og-jar{position:relative;width:96px;height:140px;margin:0 auto;border:3px solid var(--organ-edge);border-radius:14px 14px 18px 18px;background:var(--bg);overflow:hidden}
+.og-jar i{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(120,170,220,.4);transition:height .8s}
+.og-jar i.on{height:82%}
+.og-jar em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 13px var(--sans);font-style:normal;color:var(--ink)}
+.og-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font:16px/1.45 var(--sans);color:var(--ink)}
+.og-steps li{animation:ogFade .35s ease both}
+@keyframes ogFade{from{opacity:0}to{opacity:1}}
+@media (max-width:480px){.og-row{grid-template-columns:100px minmax(0,1fr)}}
+/* Живые картинки урока 19. */
+.en-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.en-parts{display:flex;gap:6px;align-items:flex-end;height:110px}
+.en-parts i{flex:1;max-width:46px;height:100%;border-radius:8px;background:var(--c);display:grid;place-items:end center;padding-bottom:4px;font:600 11px var(--sans);font-style:normal;color:var(--ink);animation:enIn .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes enIn{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1)}}
+.en-row b{display:block;font:700 18px var(--sans);color:var(--ink)}
+.en-row p{margin:6px 0 0!important;font:15px/1.5 var(--sans)!important;color:var(--muted)}
+@media (max-width:480px){.en-row{grid-template-columns:1fr}}
+.sq-steps{margin:0;padding:14px 16px 14px 38px;background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:6px;font:16px/1.45 var(--sans);color:var(--ink)}
+.sq-steps:empty{display:none}
+.sq-steps li{animation:sqIn .35s ease both}
+@keyframes sqIn{from{opacity:0}to{opacity:1}}
+.sq-steps{margin:0;padding:14px 16px 14px 38px;background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:6px;font:16px/1.45 var(--sans);color:var(--ink)}
+.sq-steps:empty{display:none}
+.sq-steps li{animation:sqIn .35s ease both}
+@keyframes sqIn{from{opacity:0}to{opacity:1}}
+.sq-steps{margin:0;padding:14px 16px 14px 38px;background:var(--bg);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:6px;font:16px/1.45 var(--sans);color:var(--ink)}
+.sq-steps:empty{display:none}
+.sq-steps li{animation:sqIn .35s ease both}
+@keyframes sqIn{from{opacity:0}to{opacity:1}}
 </style></head><body>
 <div id="v-put">
   <div class="put-hero gut"><div class="in">
@@ -1691,10 +1734,254 @@ document.querySelectorAll('.w-plan').forEach(function(w){
   build(w,function(d){return '<b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span>'},
     function(d){return '<b>'+esc(d[0])+' — '+esc(d[1].toLowerCase())+'</b>'+esc(d[2])})});
 })();
+/* жмых-губка и «прихватила изжога» (урок 16) */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+document.querySelectorAll('.w-sponge').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),r=rng(8),drops=[],on=false,ball=0,t0=0;
+  function reset(){drops=[];for(var i=0;i<22;i++)drops.push({x:250+r()*260,y:70+r()*110,p:0,d:r()});ball=0}
+  reset();
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');
+    on=b.dataset.s==='1';t0=performance.now();if(!on)reset();
+    cap.textContent=on?'Шарик жмыха набухает и впитывает желчь. Стенка желудка от него сокращается сильнее и даёт больше слизи — так она начинает заживать.':'За ночь в желудок затекает желчь — зелёные капли. Нажмите «Проглотить жмых».'})});
+  function draw(t){
+    var org=css('--organ'),edge=css('--organ-edge'),bile=css('--bile'),good=css('--good'),ink=css('--muted');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=org;x.strokeStyle=edge;x.lineWidth=4;x.beginPath();x.ellipse(380,125,190,95,-.08,0,7);x.fill();x.stroke();
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('желудок',210,40);
+    var el=(t-t0)/1000,cx=380,cy=130;
+    if(on){ball=Math.min(1,ball+(RM?1:.01))}
+    drops.forEach(function(d){
+      if(on&&el>d.d*1.5){d.p=Math.min(1,d.p+(RM?1:.02))}
+      var px=d.x+(cx-d.x)*d.p,py=d.y+(cy-d.y)*d.p;if(d.p>=1)return;
+      x.globalAlpha=1-d.p;x.fillStyle=bile;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.globalAlpha=1});
+    if(on){var R=18+ball*26;x.fillStyle=good;x.globalAlpha=.85;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.globalAlpha=1;
+      var left=drops.filter(function(d){return d.p<1}).length;x.fillStyle=ink;x.fillText(left?'жмых впитывает желчь':'желчь собрана',cx+R+10,cy+5)}
+  }
+  if(RM){draw(0)}else{(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+});
+document.querySelectorAll('.w-nowburn').forEach(function(w){
+  var bar=w.querySelector('[data-bar]'),lvl=w.querySelector('[data-lvl]'),cap=w.querySelector('[data-cap]');
+  var D={salt:'Соль на языке заставляет желудок выделить свой кислый сок с пепсином, и он нейтрализует желчь. Щепотку соли на язык и рассосать; не прошло — ещё щепотку.',
+    vin:'Уксус — кислота: она нейтрализует желчь, а кислая порция, уходя в кишку, закрывает привратник. 1–2 ст. л. яблочного или виноградного уксуса на ½ стакана воды — выпить глотками. Не в обострении язвы, эрозий, эзофагита.',
+    soda:'Сода, писал Болотов, «в реакции с трипсинами и желчью ведёт себя как кислота, а не как щёлочь». ½ ч. л. на ½ стакана воды — только разово: в соде много натрия, и не после обильной еды. Не в обострении язвы, эрозий, эзофагита.'};
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');
+    bar.style.transition='none';bar.style.width='100%';bar.offsetWidth;bar.style.transition='';bar.style.width='8%';lvl.textContent='прошло';cap.textContent=D[b.dataset.n]})});
+});
+})();
+
+/* Живые картинки урока 17. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function pick(w,cb){var bs=w.querySelectorAll('.seg button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(z){z.classList.remove('on')});b.classList.add('on');cb(b)})})}
+document.querySelectorAll('.w-peristalsis').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode='no',k=0,bl=[];
+  for(var i=0;i<7;i++)bl.push({x:60+i*95});
+  var C={no:'Без объёма кишке нечего толкать: стул стоит, сохнет и твердеет.',yes:'Набухшая клетчатка даёт кишке объём, и этот объём заставляет её работать — по ней идёт волна, и стул двигается. Клетчатка работает вместе с водой.'};
+  function set(m){mode=m;cap.textContent=C[m]}
+  pick(w,function(b){set(b.dataset.p)});set('no');
+  function half(px,t){var ph=t/400-px/60,s=Math.sin(ph);return 42-(s>0.6?k*14*s:0)}
+  function draw(t){
+    t=t||0;k+=((mode==='yes'?1:0)-k)*(RM?1:.05);
+    var wall=css('--organ-edge'),org=css('--organ'),stool=css('--old'),fib=css('--good'),ink=css('--muted'),cy=H/2+6;
+    x.clearRect(0,0,W,H);x.beginPath();
+    for(var px=0;px<=W;px+=6)x.lineTo(px,cy-half(px,t));
+    for(var p2=W;p2>=0;p2-=6)x.lineTo(p2,cy+half(p2,t));
+    x.closePath();x.fillStyle=org;x.fill();x.strokeStyle=wall;x.lineWidth=3;x.stroke();
+    bl.forEach(function(b){if(!RM)b.x+=k*1.4+.08;if(b.x>W+30)b.x=-30;
+      x.fillStyle=k>.5?fib:stool;x.beginPath();x.ellipse(b.x,cy,16+k*8,14+k*6,0,0,7);x.fill()});
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText(k>.5?'волна сокращений — стул идёт':'стул стоит',16,24);
+  }
+  if(RM)draw(0);else(function loop(t){draw(t);requestAnimationFrame(loop)})(0);
+});
+document.querySelectorAll('.w-posture').forEach(function(w){
+  var leg=w.querySelector('.ps-leg'),gut=w.querySelector('.ps-gut'),torso=w.querySelector('.ps-torso'),note=w.querySelector('[data-note]'),cap=w.querySelector('[data-cap]');
+  var D={chair:['M104 146 L190 150 L196 204','M110 96 C112 120 122 136 112 150','M100 58 L104 146','Кишка у выхода согнута углом, и тужиться приходится сильно.'],
+    stool:['M104 146 L180 116 L236 196','M110 96 C108 120 106 136 104 150','M94 60 L104 146','Колени выше таза, как на корточках: кишка выпрямляется, и тужиться почти не надо.']};
+  function set(k){var d=D[k];leg.setAttribute('d',d[0]);gut.setAttribute('d',d[1]);torso.setAttribute('d',d[2]);note.textContent=d[3];w.classList.toggle('st',k==='stool');
+    cap.textContent='В туалете — ноги на низкую скамеечку. А утром — стакан воды крупными глотками и через 15 минут 10 приседаний или 10–15 секунд на корточках.'}
+  pick(w,function(b){set(b.dataset.q)});set('chair');
+});
+})();
+
+/* Живые картинки урока 18. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+document.querySelectorAll('.w-saltwater').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),r=rng(5),mode='water',d=[];
+  var C={water:'Без соли вода почти не задерживается: проходит по кишке и уходит с поносом, а тело продолжает терять воду.',
+         salt:'С солью натрий всасывается через стенку кишки и тянет за собой воду обратно в кровь. Поэтому соль при поносе — только вместе с питьём.'};
+  function spawn(){return {x:-10,y:125+r()*50,v:1.5+r()*1.5,up:0,d:r()}}
+  for(var i=0;i<26;i++){var q=spawn();q.x=r()*W;d.push(q)}
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;cap.textContent=C[mode]})});
+  cap.textContent=C.water;
+  function draw(){
+    var org=css('--organ'),edge=css('--organ-edge'),water='rgba(90,150,210,.9)',salt=css('--old'),ink=css('--muted');
+    x.clearRect(0,0,W,H);
+    x.fillStyle='rgba(194,65,45,.12)';x.fillRect(0,10,W,60);x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('кровь',16,32);
+    x.fillStyle=org;x.fillRect(0,100,W,95);x.strokeStyle=edge;x.lineWidth=4;x.beginPath();x.moveTo(0,100);x.lineTo(W,100);x.stroke();x.fillStyle=ink;x.fillText('кишка',16,190);
+    d.forEach(function(p){
+      if(mode==='salt'&&p.x>120+p.d*300)p.up=Math.min(1,p.up+(RM?1:.025));
+      if(mode==='water')p.up=Math.max(0,p.up-.04);
+      if(!RM)p.x+=p.v*(1-p.up*.85);
+      var py=p.y-(p.y-40)*p.up;
+      if(p.x>W+10||(p.up>=1&&p.x>W-20)){var n=spawn();p.x=n.x;p.y=n.y;p.v=n.v;p.up=0;p.d=n.d}
+      x.fillStyle=water;x.beginPath();x.arc(p.x,py,6,0,7);x.fill();
+      if(mode==='salt'){x.fillStyle=salt;x.fillRect(p.x+5,py-9,6,6)}
+    });
+    x.fillStyle=ink;x.fillText(mode==='salt'?'вода с солью уходит в кровь':'вода уходит дальше по кишке',W-260,92);
+  }
+  if(RM)draw();else(function loop(){draw();requestAnimationFrame(loop)})();
+});
+document.querySelectorAll('.w-orsglass').forEach(function(w){
+  var bs=w.querySelectorAll('.seg button'),steps=w.querySelector('[data-steps]'),cap=w.querySelector('[data-cap]'),water=w.querySelector('[data-water]'),gr=w.querySelector('[data-grains]'),done=0;
+  var S={1:'1 литр кипячёной остывшей воды.',2:'½ чайной ложки соли без горки — не больше.',3:'6 чайных ложек сахара без горки: натрий и сахар всасываются вместе и тянут воду.',4:'Пить глотками, по стакану после каждого жидкого стула, пока моча не станет светлой. Соль на язык сверху не брать.'};
+  var L={1:'Вода — 1 л',2:'Соль — ½ ч. л.',3:'Сахар — 6 ч. л.',4:'Стакан после каждого жидкого стула'};
+  bs.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.g;
+    if(k>done+1){cap.textContent='По порядку: сначала «'+bs[done].querySelector('b').textContent+'».';return}
+    if(k<=done){cap.textContent=S[k];return}
+    done=k;b.classList.add('on');cap.textContent=S[k];var li=document.createElement('li');li.textContent=L[k];steps.appendChild(li);
+    if(k===1)water.classList.add('on');if(k===2)gr.textContent='+ соль';if(k===3)gr.textContent='+ соль + сахар';if(k===4)gr.textContent='готово'})});
+});
+})();
+
+/* Живые картинки урока 19. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+function pick(w,cb){var bs=w.querySelectorAll('.seg button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(z){z.classList.remove('on')});b.classList.add('on');cb(b)})})}
+function run(f){if(RM)f(0);else(function loop(t){f(t);requestAnimationFrame(loop)})(0)}
+function seq(w,attr,S,L,steps,onStep){var bs=w.querySelectorAll('.seg button'),cap=w.querySelector('[data-cap]'),done=0;
+  bs.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset[attr];
+    if(k>done+1){cap.textContent='По порядку: сначала «'+bs[done].querySelector('b').textContent+'».';return}
+    if(k<=done){cap.textContent=S[k];return}
+    done=k;b.classList.add('on');cap.textContent=S[k];var li=document.createElement('li');li.textContent=L[k];steps.appendChild(li);if(onStep)onStep(k)})})}
+
+document.querySelectorAll('.w-order19').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode='ok',k=0,m=[],r=rng(4);
+  var C={ok:'Сначала желудок доваривает мясо в кислом, и только ниже еду встречают щелочные соки. В кишку уходит переваренное.',
+         bad:'Щёлочь поднимается из кишки в желудок, кислота тратится впустую, и мясо уходит в толстую кишку недоваренным — там оно гниёт и раздражает больную стенку.'};
+  for(var i=0;i<6;i++)m.push({x:r()*W,y:90+r()*40});
+  pick(w,function(b){mode=b.dataset.o;cap.textContent=C[mode]});cap.textContent=C.ok;
+  run(function(t){
+    t=t||0;k+=((mode==='bad'?1:0)-k)*(RM?1:.05);
+    var org=css('--organ'),edge=css('--organ-edge'),acid='rgba(232,150,42,.3)',alk='rgba(90,150,210,.35)',meat=css('--bad'),old=css('--old'),ink=css('--muted');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=org;x.strokeStyle=edge;x.lineWidth=3;
+    x.beginPath();x.ellipse(170,105,140,70,0,0,7);x.fill();x.stroke();
+    x.beginPath();x.roundRect?x.roundRect(330,85,380,44,22):x.rect(330,85,380,44);x.fill();x.stroke();
+    x.fillStyle=acid;x.beginPath();x.ellipse(170,105,120,55,0,0,7);x.fill();
+    x.fillStyle=alk;x.fillRect(330+(1-k)*0,88,380,38);
+    if(k>.05){x.globalAlpha=k;x.fillStyle=alk;x.beginPath();x.ellipse(250,105,70*k,45*k,0,0,7);x.fill();x.globalAlpha=1}
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('желудок — кислое',90,28);x.fillText('кишка — щелочное',470,70);
+    x.fillStyle=k>.5?css('--bad'):css('--good');x.fillRect(310,90,10,34);
+    m.forEach(function(p,i){if(!RM)p.x+=1.2+i*.1;if(p.x>W)p.x=60;
+      var inG=p.x<310,dig=inG?Math.min(1,(p.x-40)/250):1;var size=9-(1-k)*dig*6;
+      var col=p.x>330?(k>.5?old:css('--good')):meat;x.fillStyle=col;x.beginPath();x.arc(p.x,p.x<310?p.y:107,Math.max(3,size),0,7);x.fill();
+      if(p.x>500&&k>.5){x.strokeStyle=old;x.lineWidth=2;x.beginPath();x.moveTo(p.x,95);x.quadraticCurveTo(p.x+6,85,p.x,75);x.stroke()}});
+    x.fillStyle=ink;x.fillText(k>.5?'мясо уходит недоваренным и гниёт':'в кишку — переваренное',420,170);
+  });
+});
+document.querySelectorAll('.w-enema').forEach(function(w){
+  var parts=w.querySelector('[data-parts]'),sum=w.querySelector('[data-sum]'),note=w.querySelector('[data-note]');
+  var D={ser:['#F3EBD0','сыворотка','Тёплая молочная сыворотка, 36–37 °C.'],rom:['#F2D98B','ромашка','Чай ромашки: 1 ст. л. на стакан кипятка, 15 минут, процедить, остудить до 36–37 °C.']};
+  function set(k){var d=D[k],h='<i style="--c:#C9A227">квас</i>';for(var j=0;j<3;j++)h+='<i style="--c:'+d[0]+';animation-delay:'+((j+1)*80)+'ms">'+d[1]+'</i>';parts.innerHTML=h;
+    sum.textContent='1 часть кваса на 3 части — всего 100–200 мл, не больше стакана';note.textContent=d[2]+' Грушей, лёжа на левом боку, раз в день на ночь, в те же 2–3 недели, что пьёте квас. Жжение, боль, кровь — прекратить.'}
+  pick(w,function(b){set(b.dataset.e)});set('ser');
+});
+})();
+
+/* Живые картинки урока 20. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+function pick(w,cb){var bs=w.querySelectorAll('.seg button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(z){z.classList.remove('on')});b.classList.add('on');cb(b)})})}
+function run(f){if(RM)f(0);else(function loop(t){f(t);requestAnimationFrame(loop)})(0)}
+function seq(w,attr,S,L,steps,onStep){var bs=w.querySelectorAll('.seg button'),cap=w.querySelector('[data-cap]'),done=0;
+  bs.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset[attr];
+    if(k>done+1){cap.textContent='По порядку: сначала «'+bs[done].querySelector('b').textContent+'».';return}
+    if(k<=done){cap.textContent=S[k];return}
+    done=k;b.classList.add('on');cap.textContent=S[k];var li=document.createElement('li');li.textContent=L[k];steps.appendChild(li);if(onStep)onStep(k)})})}
+
+document.querySelectorAll('.w-barrier').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode='acid',r=rng(6),m=[];
+  var C={acid:'В кислом желудке почти всё, что пришло с едой, гибнет, и паразитам негде прижиться. Но яйца аскариды переживают и кислоту — от них спасают чистые руки и мытые овощи.',
+         low:'Когда кислоты мало, паразиты проходят дальше и приживаются. Поэтому Болотов сначала «окислял» организм: соль, квашеное, квасы.'};
+  function spawn(){return {x:-10,y:70+r()*70,v:1.2+r()*1.2,dead:0,egg:r()<.18}}
+  for(var i=0;i<16;i++){var q=spawn();q.x=r()*W;m.push(q)}
+  pick(w,function(b){mode=b.dataset.b;cap.textContent=C[mode]});cap.textContent=C.acid;
+  run(function(){
+    var sx=230,sw=240,acid=mode==='acid',bad=css('--bad'),old=css('--old'),ink=css('--muted'),edge=css('--organ-edge'),egg=css('--sun');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=acid?'rgba(232,150,42,.28)':'rgba(232,150,42,.08)';x.strokeStyle=edge;x.lineWidth=3;
+    x.beginPath();x.roundRect?x.roundRect(sx,40,sw,120,40):x.rect(sx,40,sw,120);x.fill();x.stroke();
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('с едой',20,34);x.fillText(acid?'кислый желудок':'кислоты мало',sx+20,34);x.fillText('кишка',W-80,34);
+    m.forEach(function(p){if(!RM)p.x+=p.v;
+      if(acid&&!p.egg&&p.x>sx+20&&p.x<sx+sw-10)p.dead=Math.min(1,p.dead+.035);
+      if(p.x>W+10){var n=spawn();p.x=n.x;p.y=n.y;p.v=n.v;p.dead=0;p.egg=n.egg}
+      if(p.dead>=1){x.globalAlpha=.3;x.fillStyle=old;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();x.globalAlpha=1;return}
+      if(p.egg){x.fillStyle=egg;x.beginPath();x.ellipse(p.x,p.y,7,5,0,0,7);x.fill();x.strokeStyle=ink;x.lineWidth=1;x.stroke();return}
+      x.strokeStyle=p.dead>0?old:bad;x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(p.x-10,p.y);x.quadraticCurveTo(p.x-4,p.y-6,p.x+2,p.y);x.quadraticCurveTo(p.x+7,p.y+5,p.x+11,p.y);x.stroke()});
+    x.fillStyle=egg;x.beginPath();x.ellipse(28,H-20,7,5,0,0,7);x.fill();x.fillStyle=ink;x.fillText('яйца аскариды — проходят и кислоту',44,H-15);
+  });
+});
+})();
+
+/* Живые картинки урока 21. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+function pick(w,cb){var bs=w.querySelectorAll('.seg button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(z){z.classList.remove('on')});b.classList.add('on');cb(b)})})}
+function run(f){if(RM)f(0);else(function loop(t){f(t);requestAnimationFrame(loop)})(0)}
+function seq(w,attr,S,L,steps,onStep){var bs=w.querySelectorAll('.seg button'),cap=w.querySelector('[data-cap]'),done=0;
+  bs.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset[attr];
+    if(k>done+1){cap.textContent='По порядку: сначала «'+bs[done].querySelector('b').textContent+'».';return}
+    if(k<=done){cap.textContent=S[k];return}
+    done=k;b.classList.add('on');cap.textContent=S[k];var li=document.createElement('li');li.textContent=L[k];steps.appendChild(li);if(onStep)onStep(k)})})}
+
+document.querySelectorAll('.w-bile').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode='closed',k=0,dr=[],r=rng(3),fat=[];
+  var C={closed:'Пока в желудке кислота, привратник закрыт: желчь идёт вниз, в кишку, и переваривает там жир.',
+         open:'Привратник открыт — желчь уходит вверх, в желудок, и раздражает там стенку, а в кишке её не хватает, чтобы переварить жир.'};
+  for(var i=0;i<14;i++)dr.push({t:r()});for(var j=0;j<6;j++)fat.push({x:420+j*48,d:0});
+  pick(w,function(b){mode=b.dataset.v;cap.textContent=C[mode]});cap.textContent=C.closed;
+  function pt(path,t){for(var i=1;i<path.length;i++){var a=path[i-1],b=path[i],L=1/(path.length-1);if(t<=i*L){var u=(t-(i-1)*L)/L;return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}}return path[path.length-1]}
+  var down=[[150,80],[230,120],[300,150],[420,160],[690,160]],up=[[150,80],[230,120],[300,150],[300,110],[360,80]];
+  run(function(){
+    k+=((mode==='open'?1:0)-k)*(RM?1:.05);
+    var org=css('--organ'),edge=css('--organ-edge'),liv=css('--deep'),bile=css('--bile'),fatc=css('--sun'),ink=css('--muted');
+    x.clearRect(0,0,W,H);
+    x.fillStyle=liv;x.globalAlpha=.25;x.beginPath();x.ellipse(120,70,100,45,-.2,0,7);x.fill();x.globalAlpha=1;
+    x.fillStyle=org;x.strokeStyle=edge;x.lineWidth=3;x.beginPath();x.ellipse(380,70,110,48,0,0,7);x.fill();x.stroke();
+    x.beginPath();x.roundRect?x.roundRect(400,140,300,40,20):x.rect(400,140,300,40);x.fill();x.stroke();
+    x.strokeStyle=bile;x.lineWidth=6;x.globalAlpha=.4;x.beginPath();x.moveTo(150,80);x.lineTo(230,120);x.lineTo(300,150);x.lineTo(420,160);x.stroke();x.globalAlpha=1;
+    x.fillStyle=k>.5?css('--bad'):css('--good');x.fillRect(470,108,12,30);
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('печень',70,28);x.fillText('желудок',350,20);x.fillText('кишка',620,205);x.fillText('привратник',440,104);
+    dr.forEach(function(d){if(!RM)d.t+=.006;if(d.t>1)d.t=0;var p=k>.5?pt(up,d.t):pt(down,d.t);x.fillStyle=bile;x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill()});
+    fat.forEach(function(f){f.d+=((k>.5?0:1)-f.d)*.03;x.globalAlpha=1-f.d*.8;x.fillStyle=fatc;x.beginPath();x.arc(f.x,160,9*(1-f.d*.6),0,7);x.fill();x.globalAlpha=1});
+    x.fillStyle=ink;x.fillText(k>.5?'жир в кишке не переварен':'жир переваривается',520,130);
+  });
+});
+document.querySelectorAll('.w-compress').forEach(function(w){
+  var S={1:'Стакан семян льна насыпать в хлопковый мешочек.',2:'Нагреть мешочек на сухой сковороде.',3:'Остудить до терпимо тёплого — проверить запястьем.',4:'Положить на правое подреберье — там печень.',5:'Сверху — водяная грелка и полотенце; 20–30 минут, 1–2 раза в день. «Электрическая — нет», — говорил Болотов. Не при остром воспалении.'};
+  var L={1:'Лён — стакан, в мешочек',2:'Нагреть на сухой сковороде',3:'Проверить запястьем',4:'На правое подреберье',5:'Водяная грелка, 20–30 минут'};
+  seq(w,'c',S,L,w.querySelector('[data-steps]'));
+});
+})();
 </script>
 <script>
 (function(){
-var PREVIEW=true,QUIZ={"num": 13, "title": "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "sections": ["banya", "goryachaya-vanna"], "pass": 12, "questions": [{"q": "Зачем, по Болотову, потеть в бане?", "options": ["Чтобы с потом за раз ушёл лишний вес", "Воду и соль тело отдаёт потом — почкам меньше работы", "Пот открывает поры и вычищает грязь из кожи", "Чтобы закалиться перед холодом зимой"], "correct": 1, "explanation": "«При хорошем потении кожи почки отдыхают». В жару воду и соль тело отдаёт потом, мочи меньше. Что делать: баня раз в неделю, курсом."}, {"q": "Какая цель у горячей ванны 40–42 °C?", "options": ["Пропотеть, потом соль на кожу", "Помыться, потом соль смыть", "Остыть после бани", "Прогреться, потом соль на кожу"], "correct": 3, "explanation": "Баня — чтобы пропотеть: пар греет только кожу. Ванна — чтобы прогреться: вода отдаёт тепло лучше пара и греет тело насквозь."}, {"q": "Схема бани. Что делают после парилки, когда пот закончился?", "options": ["Натирают тело солью — она возвращает то, что ушло с потом", "Встают под холодный душ, чтобы закрыть поры", "Вытираются насухо и сразу одеваются в сухое", "Идут в парилку ещё на час, пока снова не вспотеют"], "correct": 0, "explanation": "«Мы потеем не кровью — лимфой»: с потом уходит соль, её надо вернуть. Мелкую соль — на всё мокрое тело и кожу головы, не смывать."}, {"q": "Почему в парилке, пока потеешь, солью не натираются?", "options": ["Соль в парилке нужна только больным местам", "Соль в жару жжёт глаза", "Соль уйдёт с потом", "Соль нагревается и обжигает"], "correct": 2, "explanation": "Пока пот идёт, он смывает соль с кожи. Поэтому солью — потом, после последнего захода, когда кожа перестала потеть."}, {"q": "Чего после бани, по Болотову, делать нельзя?", "options": ["Пить брусничную воду", "Прыгать в бассейн, обливаться, в снег", "Надевать тёплое бельё", "Натирать тело солью"], "correct": 1, "explanation": "Холод сразу останавливает пот. Исключение — диабет: 10–15 секунд в холодном бассейне и снова в парилку, но не при больном сердце и онемевших стопах."}, {"q": "Зачем, по Болотову, за час до бани съесть немного варёного органа животного — почку, сердце?", "options": ["Чтобы в парилке не кружилась голова от голода", "Так баня меньше нагружает сердце и сосуды", "Чтобы тело потело сильнее и дольше", "В органе то, на чём работает такой же орган человека"], "correct": 3, "explanation": "Почка — для почек и давления, сердце — для сердца, лёгкое — для лёгких. 50–100 г, за час до бани. При подагре почку не есть."}, {"q": "Чем, по Болотову, отличается «закачать соль» от простого обтирания солью после ванны?", "options": ["Солят прямо в горячей воде, в полиэтиленовом рукаве", "Соль берут крупную и трут ею тело до красноты", "Соль смывают через минуту, чтобы не щипала", "Ничем, это одно и то же, только другое название"], "correct": 0, "explanation": "Под плёнкой тело потеет, кожа лежит в солёном поте, вода прижимает соль. Кожа, по Болотову, «отдаёт токсины и забирает соль»."}, {"q": "Какой признак Болотов считал знаком, что телу не хватает соли?", "options": ["Сухие губы", "Голубоватые белки глаз", "Холодные руки", "Ломкие ногти"], "correct": 1, "explanation": "Болотов: «закачать соль» раз в неделю — и за пару месяцев «белки глаз опять будут белыми». Такие белки бывают и у тех, кто не ест мяса, — поэтому нужно и мясо в еде."}, {"q": "Почему перед солевой ванной пьют Бальзам?", "options": ["Чтобы вода в ванне держала тепло дольше", "Чтобы под плёнкой меньше потеть", "Сначала кислое, потом соль: «кровь закислить, лимфу засолить»", "Кислое смягчает воду, и соль не щиплет кожу"], "correct": 2, "explanation": "Бальзам пьют с последней едой, а в горячую ванну ложатся не раньше чем через 1,5–2 часа после еды."}, {"q": "Сколько заходов в парилку и по сколько минут?", "options": ["Один на час", "2–3 захода по 5–10 минут", "10 заходов по минуте", "Сколько выдержишь"], "correct": 1, "explanation": "Парилка с берёзовым веником, 2–3 захода по 5–10 минут."}, {"q": "Какая вода в горячей ванне и сколько в ней лежать?", "options": ["Сколько выдержит рука, час", "40–42 °C по термометру, около 10 минут, не дольше 10–15", "30 °C, полчаса", "Кипяток, минуту"], "correct": 1, "explanation": "Воду мерить термометром, а не рукой: от 45 °C можно обжечься."}, {"q": "Зачем после парной пьют брусничную воду?", "options": ["Для вкуса", "Вернуть воду, которую тело отдало с потом", "Чтобы остыть", "Чтобы уснуть"], "correct": 1, "explanation": "Стакан брусники размять, залить 1 л кипячёной воды, настоять 2–3 часа, процедить."}, {"q": "Диабет. Как быть с баней?", "options": ["Не ходить никогда", "Измерить сахар до и после: ниже 5 — сначала съесть кусок хлеба, выше 15 — не идти", "Идти натощак", "Только в холодную"], "correct": 1, "explanation": "Онемели стопы — на горячий полок босиком не вставать, ванна — не выше 40 °C."}, {"q": "Когда в баню, сауну и горячую ванну нельзя?", "options": ["Зимой", "При острой болезни и температуре, остром воспалении, недавнем инфаркте, давлении в этот день выше 180/110, беременности, после алкоголя", "После обеда", "Если давно не был"], "correct": 1, "explanation": "Это часть общего списка запретов; при слабом сердце — мягкий прогрев, пожилым с больным сердцем — не одному."}, {"q": "Сколько лежать в «ванне фараона» в рукаве с солью?", "options": ["Час", "5–10 минут, вместе с прогревом — не дольше 15", "Минуту", "Всю ночь"], "correct": 1, "explanation": "Под плёнкой тело не остывает, перегреться легко. Пить до и после, не одному."}], "note": "Урок 13 сайта (первая половина урока 9 учебника, Ира 02.12.2026): 9 вопросов из старого теста + 6 новых.", "next": {"title": "Как вернуть коже молодость солью, Бальзамом и уксусом", "url": "urok-14.html#urok"}},N=13,READY={"1": "index.html", "2": "urok-2.html", "3": "urok-3.html", "4": "urok-4.html", "5": "urok-5.html", "6": "urok-6.html", "7": "urok-7.html", "8": "urok-8.html", "9": "urok-9.html", "10": "urok-10.html", "11": "urok-11.html", "12": "urok-12.html", "13": "urok-13.html", "14": "urok-14.html", "15": "urok-15.html", "16": "urok-16.html", "17": "urok-17.html", "18": "urok-18.html", "19": "urok-19.html"},MINS=14,TITLES=["Цель системы", "Откуда болезни", "Что мешает телу обновляться", "Как заставить желудок работать в полную силу", "Почему больной орган сам не выздоравливает и как ему помочь", "Почему крокодил не болеет и как из этого появился Бальзам", "Как щепотка соли помогает от изжоги, вздутия и простуды", "Домашний квас на травах: как поставить и что он даёт", "Квашеные овощи против вздутия и тяжести в животе", "Горькое и острое — для поджелудочной, печени и сахара", "Еда без диет: что есть, на чём жарить и чего избегать", "В каком порядке есть и с чем, чтобы не было тяжести", "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "Как вернуть коже молодость солью, Бальзамом и уксусом", "Распорядок на каждый день и 15 признаков, что вам становится лучше", "Почему изжога не от лишней кислоты и как от неё избавиться", "Запор без слабительных: как помочь кишке работать самой", "Понос и «дисбактериоз»: как вернуть кишке порядок", "Колит: как успокоить кишку едой, квасом и солью", "Почему приживаются паразиты и как не оставить им места", "Как помочь печени: еда, травы и чего избегать", "Камни в желчном пузыре: откуда берутся и что делать", "Поджелудочная и панкреатит: как её разгрузить", "Сахар и обмен", "Сердце и сосуды", "Почки и суставы", "Кожа и нервы", "Лёгкие, женское и мужское, зубы, глаза", "Почему не как в больнице"];
+var PREVIEW=true,QUIZ={"num": 13, "title": "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "sections": ["banya", "goryachaya-vanna"], "pass": 12, "questions": [{"q": "Зачем, по Болотову, потеть в бане?", "options": ["Чтобы с потом за раз ушёл лишний вес", "Воду и соль тело отдаёт потом — почкам меньше работы", "Пот открывает поры и вычищает грязь из кожи", "Чтобы закалиться перед холодом зимой"], "correct": 1, "explanation": "«При хорошем потении кожи почки отдыхают». В жару воду и соль тело отдаёт потом, мочи меньше. Что делать: баня раз в неделю, курсом."}, {"q": "Какая цель у горячей ванны 40–42 °C?", "options": ["Пропотеть, потом соль на кожу", "Помыться, потом соль смыть", "Остыть после бани", "Прогреться, потом соль на кожу"], "correct": 3, "explanation": "Баня — чтобы пропотеть: пар греет только кожу. Ванна — чтобы прогреться: вода отдаёт тепло лучше пара и греет тело насквозь."}, {"q": "Схема бани. Что делают после парилки, когда пот закончился?", "options": ["Натирают тело солью — она возвращает то, что ушло с потом", "Встают под холодный душ, чтобы закрыть поры", "Вытираются насухо и сразу одеваются в сухое", "Идут в парилку ещё на час, пока снова не вспотеют"], "correct": 0, "explanation": "«Мы потеем не кровью — лимфой»: с потом уходит соль, её надо вернуть. Мелкую соль — на всё мокрое тело и кожу головы, не смывать."}, {"q": "Почему в парилке, пока потеешь, солью не натираются?", "options": ["Соль в парилке нужна только больным местам", "Соль в жару жжёт глаза", "Соль уйдёт с потом", "Соль нагревается и обжигает"], "correct": 2, "explanation": "Пока пот идёт, он смывает соль с кожи. Поэтому солью — потом, после последнего захода, когда кожа перестала потеть."}, {"q": "Чего после бани, по Болотову, делать нельзя?", "options": ["Пить брусничную воду", "Прыгать в бассейн, обливаться, в снег", "Надевать тёплое бельё", "Натирать тело солью"], "correct": 1, "explanation": "Холод сразу останавливает пот. Исключение — диабет: 10–15 секунд в холодном бассейне и снова в парилку, но не при больном сердце и онемевших стопах."}, {"q": "Зачем, по Болотову, за час до бани съесть немного варёного органа животного — почку, сердце?", "options": ["Чтобы в парилке не кружилась голова от голода", "Так баня меньше нагружает сердце и сосуды", "Чтобы тело потело сильнее и дольше", "В органе то, на чём работает такой же орган человека"], "correct": 3, "explanation": "Почка — для почек и давления, сердце — для сердца, лёгкое — для лёгких. 50–100 г, за час до бани. При подагре почку не есть."}, {"q": "Чем, по Болотову, отличается «закачать соль» от простого обтирания солью после ванны?", "options": ["Солят прямо в горячей воде, в полиэтиленовом рукаве", "Соль берут крупную и трут ею тело до красноты", "Соль смывают через минуту, чтобы не щипала", "Ничем, это одно и то же, только другое название"], "correct": 0, "explanation": "Под плёнкой тело потеет, кожа лежит в солёном поте, вода прижимает соль. Кожа, по Болотову, «отдаёт токсины и забирает соль»."}, {"q": "Какой признак Болотов считал знаком, что телу не хватает соли?", "options": ["Сухие губы", "Голубоватые белки глаз", "Холодные руки", "Ломкие ногти"], "correct": 1, "explanation": "Болотов: «закачать соль» раз в неделю — и за пару месяцев «белки глаз опять будут белыми». Такие белки бывают и у тех, кто не ест мяса, — поэтому нужно и мясо в еде."}, {"q": "Почему перед солевой ванной пьют Бальзам?", "options": ["Чтобы вода в ванне держала тепло дольше", "Чтобы под плёнкой меньше потеть", "Сначала кислое, потом соль: «кровь закислить, лимфу засолить»", "Кислое смягчает воду, и соль не щиплет кожу"], "correct": 2, "explanation": "Бальзам пьют с последней едой, а в горячую ванну ложатся не раньше чем через 1,5–2 часа после еды."}, {"q": "Сколько заходов в парилку и по сколько минут?", "options": ["Один на час", "2–3 захода по 5–10 минут", "10 заходов по минуте", "Сколько выдержишь"], "correct": 1, "explanation": "Парилка с берёзовым веником, 2–3 захода по 5–10 минут."}, {"q": "Какая вода в горячей ванне и сколько в ней лежать?", "options": ["Сколько выдержит рука, час", "40–42 °C по термометру, около 10 минут, не дольше 10–15", "30 °C, полчаса", "Кипяток, минуту"], "correct": 1, "explanation": "Воду мерить термометром, а не рукой: от 45 °C можно обжечься."}, {"q": "Зачем после парной пьют брусничную воду?", "options": ["Для вкуса", "Вернуть воду, которую тело отдало с потом", "Чтобы остыть", "Чтобы уснуть"], "correct": 1, "explanation": "Стакан брусники размять, залить 1 л кипячёной воды, настоять 2–3 часа, процедить."}, {"q": "Диабет. Как быть с баней?", "options": ["Не ходить никогда", "Измерить сахар до и после: ниже 5 — сначала съесть кусок хлеба, выше 15 — не идти", "Идти натощак", "Только в холодную"], "correct": 1, "explanation": "Онемели стопы — на горячий полок босиком не вставать, ванна — не выше 40 °C."}, {"q": "Когда в баню, сауну и горячую ванну нельзя?", "options": ["Зимой", "При острой болезни и температуре, остром воспалении, недавнем инфаркте, давлении в этот день выше 180/110, беременности, после алкоголя", "После обеда", "Если давно не был"], "correct": 1, "explanation": "Это часть общего списка запретов; при слабом сердце — мягкий прогрев, пожилым с больным сердцем — не одному."}, {"q": "Сколько лежать в «ванне фараона» в рукаве с солью?", "options": ["Час", "5–10 минут, вместе с прогревом — не дольше 15", "Минуту", "Всю ночь"], "correct": 1, "explanation": "Под плёнкой тело не остывает, перегреться легко. Пить до и после, не одному."}], "note": "Урок 13 сайта (первая половина урока 9 учебника, Ира 02.12.2026): 9 вопросов из старого теста + 6 новых.", "next": {"title": "Как вернуть коже молодость солью, Бальзамом и уксусом", "url": "urok-14.html#urok"}},N=13,READY={"1": "index.html", "2": "urok-2.html", "3": "urok-3.html", "4": "urok-4.html", "5": "urok-5.html", "6": "urok-6.html", "7": "urok-7.html", "8": "urok-8.html", "9": "urok-9.html", "10": "urok-10.html", "11": "urok-11.html", "12": "urok-12.html", "13": "urok-13.html", "14": "urok-14.html", "15": "urok-15.html", "16": "urok-16.html", "17": "urok-17.html", "18": "urok-18.html", "19": "urok-19.html", "20": "urok-20.html", "21": "urok-21.html"},MINS=14,TITLES=["Цель системы", "Откуда болезни", "Что мешает телу обновляться", "Как заставить желудок работать в полную силу", "Почему больной орган сам не выздоравливает и как ему помочь", "Почему крокодил не болеет и как из этого появился Бальзам", "Как щепотка соли помогает от изжоги, вздутия и простуды", "Домашний квас на травах: как поставить и что он даёт", "Квашеные овощи против вздутия и тяжести в животе", "Горькое и острое — для поджелудочной, печени и сахара", "Еда без диет: что есть, на чём жарить и чего избегать", "В каком порядке есть и с чем, чтобы не было тяжести", "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "Как вернуть коже молодость солью, Бальзамом и уксусом", "Распорядок на каждый день и 15 признаков, что вам становится лучше", "Почему изжога не от лишней кислоты и как от неё избавиться", "Запор без слабительных: как помочь кишке работать самой", "Понос и «дисбактериоз»: как вернуть кишке порядок", "Колит: как успокоить кишку едой, квасом и солью", "Почему приживаются паразиты и как не оставить им места", "Как помочь печени: еда, травы и чего избегать", "Камни в желчном пузыре: откуда берутся и что делать", "Поджелудочная и панкреатит: как её разгрузить", "Сахар и обмен", "Сердце и сосуды", "Почки и суставы", "Кожа и нервы", "Лёгкие, женское и мужское, зубы, глаза", "Почему не как в больнице"];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function best(k){return store('bolotov-l'+k)||0}
 function passed(k){return best(k)>=12}
