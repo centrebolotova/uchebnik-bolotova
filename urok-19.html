@@ -2912,7 +2912,7 @@ document.querySelectorAll('.w-who41').forEach(function(w){
 document.querySelectorAll('.w-douche41').forEach(function(w){
   var out=w.querySelector('[data-out]');
   var D={herb:'Крепкий настой: 1 ст. л. ромашки, полыни или календулы на стакан кипятка, процедить, остудить до 36–37 °C.',
-         vin:'Уксусный настой календулы развести тёплой водой до 2–3 %.',
+         vin:'Уксус на календуле: 1–2 стакана сухой календулы на 0,5 л яблочного уксуса, настоять 2–3 дня, процедить. Перед спринцеванием — 1 часть на 2 части тёплой воды (выйдет 2–3 %).',
          cel:'Квас на чистотеле — пополам с тёплой водой.',
          kv:'Квас на душице, марьином корне или кровохлёбке — Болотов писал, что ими «надо спринцеваться перед сном».',
          salt:'Стакан тёплой кипячёной воды, 1 ч. л. соли и 1 ч. л. соды.'};
@@ -2926,7 +2926,7 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
 document.querySelectorAll('.w-crystal42').forEach(function(w){
   var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode=0,h=.45,t=0,cr=[];
-  var CAP=['Без соли, с налётом и микробами: кристаллы эмали тают, зуб слабеет.','Соль и полоскания каждый день: по Болотову, эмаль, как кристалл в солёной воде, дорастает из слюны.'];
+  var CAP=['Без соли, с налётом и микробами: по Болотову, эмали не из чего дорастать, и зуб слабеет.','Соль и полоскания каждый день: по Болотову, эмаль, как кристалл в солёной воде, дорастает из слюны.'];
   for(var i=0;i<18;i++)cr.push({x:60+i*34,r:Math.random()});
   w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.toggle('on',z===b)});mode=+b.dataset.m;cap.textContent=CAP[mode];if(RM)draw()})});
   cap.textContent=CAP[0];
