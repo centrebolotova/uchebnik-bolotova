@@ -2615,8 +2615,8 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
 document.querySelectorAll('.w-stone').forEach(function(w){
   var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),mode=0,crust=.4,t=0,dots=[];
-  var CAP=['Кислое из крови попадает в щелочную мочу — соль выпадает «в виде скорлупы яйца», и на этой корке растёт камень.',
-           'Месяц только «щелочного»: моча ровно щелочная, соли растворяются и уходят, корка тает. Потом — квасы и Бальзам, чтобы соли не копились снова.'];
+  var CAP=['По Болотову, кислое из крови попадает в щелочную мочу — соль выпадает «в виде скорлупы яйца», и на этой корке растёт камень.',
+           'Месяц только «щелочного»: по Болотову, моча ровно щелочная, соли растворяются и уходят, корка тает. Потом — квасы и Бальзам, чтобы соли не копились снова.'];
   for(var i=0;i<22;i++)dots.push({x:Math.random()*W,y:40+Math.random()*120,k:Math.random()<.5,s:.5+Math.random()});
   w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.toggle('on',z===b)});mode=+b.dataset.m;cap.textContent=CAP[mode];if(RM)draw()})});
   cap.textContent=CAP[0];
