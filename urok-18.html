@@ -2214,7 +2214,7 @@ document.querySelectorAll('.w-iodine').forEach(function(w){
 });
 document.querySelectorAll('.w-thyrox').forEach(function(w){
   var r=w.querySelector('[data-r]'),clk=w.querySelector('[data-clock]'),aft=w.querySelector('[data-after]'),ul=w.querySelector('[data-list]');
-  var I=[[0,'Стакан воды','запить таблетку'],[1,'Жмых','через час, в 7:00'],[1,'Завтрак и Бальзам','не раньше чем через час; по примеру — в 8:00'],[4,'Кальций и железо','через 4 часа, в 12:00']];
+  var I=[[0,'Стакан воды','запить таблетку'],[1,'Жмых','через час, в 7:00, если делаете: 2–3 ст. л. шариками, не запивая'],[1,'Завтрак и Бальзам','не раньше чем через час; по примеру — в 8:00'],[4,'Кальций и железо','через 4 часа, в 12:00']];
   function set(){var h=+r.value,m=6*60+h*60;clk.textContent=Math.floor(m/60)+':'+(m%60?'30':'00');
     aft.textContent=h?('прошло '+String(h).replace('.',',')+' ч'):'только что выпили';
     ul.innerHTML=I.map(function(i){var ok=h>=i[0];return '<li class="'+(ok?'y':'n')+'"><b>'+(ok?'✓ можно':'✕ рано')+'</b>'+i[1]+' — '+i[2]+'</li>'}).join('')}
