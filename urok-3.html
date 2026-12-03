@@ -792,6 +792,7 @@ article p.warn b{color:var(--bad)}
 .pm-stage canvas,.pl-stage canvas{width:100%;height:auto;display:block}
 .pl-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .pl-btns button{font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--wbg);color:var(--ink);cursor:pointer}
+.pl-lab{flex-basis:100%;font:600 15px var(--sans);color:var(--muted);margin-top:4px}
 .pl-btns button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pl-out,.ms-out{border-radius:14px;padding:14px 16px;font:17px/1.45 var(--sans);color:var(--ink);margin-top:10px;background:var(--accent-soft);border:2px solid var(--accent)}
 .pl-out.y{background:var(--good-soft);border-color:var(--good)}.pl-out.n{background:var(--bad-soft);border-color:var(--bad)}
@@ -2535,13 +2536,13 @@ document.querySelectorAll('.w-pulse').forEach(function(w){
   var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,out=w.querySelector('[data-out]'),mode='ok',off=0;
   var M={ok:['y','Пульс как обычно — квас пить дальше, прибавляя по 1 ст. л. раз в 2–3 дня до ½ стакана.'],
          slow:['n','Пульс реже обычного — квас сразу прекратить.'],irr:['n','Перебоев больше или появились новые — квас сразу прекратить. Перебои с одышкой или боль в груди — скорая.'],
-         sick:['n','Тошнота, рвота — квас сразу прекратить.'],eye:['n','Нарушилось зрение — квас сразу прекратить.']};
+         sick:['n','Пульс может быть ровным, но тошнота и рвота — знак, что сердечных веществ из травы набралось слишком много. Квас сразу прекратить.'],eye:['n','Всё видится размытым или в жёлто-зелёном цвете — тоже знак, что сердечных веществ из травы набралось слишком много, даже при ровном пульсе. Квас сразу прекратить.']};
   function set(m){mode=m;out.className='pl-out '+M[m][0];out.textContent=M[m][1];w.querySelectorAll('.pl-btns button').forEach(function(b){b.classList.toggle('on',b.dataset.s===m)});if(RM)draw()}
   w.querySelectorAll('.pl-btns button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.s)})});
   var beats=[];function gen(){beats=[];var gap=mode==='slow'?200:mode==='irr'?0:120,xx=0;while(xx<W*2){beats.push(xx);xx+=mode==='irr'?60+Math.random()*160:gap}}
   var lastMode='';
   function draw(){if(mode!==lastMode){gen();lastMode=mode}off=(off+(RM?0:2))%(W);x.clearRect(0,0,W,H);
-    x.strokeStyle=mode==='ok'?'#2F8A4C':'#C2412D';x.lineWidth=3;x.beginPath();var mid=H/2+20;
+    x.strokeStyle=mode==='ok'?'#2F8A4C':(mode==='sick'||mode==='eye')?'#8A7F86':'#C2412D';x.lineWidth=3;x.beginPath();var mid=H/2+20;
     for(var px=0;px<=W;px+=2){var gx=px+off,y=mid;beats.forEach(function(b){var d=gx-b;if(d>0&&d<30)y=mid-(d<10?d*5:d<20?50-(d-10)*7:-20+(d-20)*2)});px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}
   set('ok');if(RM)draw();else(function loop(){draw();requestAnimationFrame(loop)})();
 });
