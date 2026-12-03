@@ -2290,9 +2290,9 @@ function css(n){return getComputedStyle(document.documentElement).getPropertyVal
 document.querySelectorAll('.w-ptype').forEach(function(w){
   var out=w.querySelector('[data-out]');
   var D={gut:['gut','«Кишечное» давление','По Болотову, повреждены клетки кишки, которые ведают всасыванием. К основе — картофельный или черноплодный жмых вместо свекольного, ягодный квас, ржаное тесто.'],
-         kid:['kid','«Почечное» давление','Почки держат лишнюю воду. К основе — баня с варёной почкой за час и квас из коры осины.'],
+         kid:['kid','«Почечное» давление','Почки держат лишнюю воду. К основе — баня, за час до неё — 50–100 г варёной почки, и квас из коры осины.'],
          ves:['ves','Давление от жёстких сосудов','В стенке сосуда соли. Его лечат месяцем вывода солей — это следующий урок.'],
-         low:['sto feet','Низкое давление','Болотов связывал его с открытым выходом из желудка. Капустный жмых, капустный сок, ягодный квас; свекольный сок — нет.']};
+         low:['sto feet','Низкое давление','Болотов связывал его с открытым выходом из желудка. Капустный жмых, капустный сок, квас из винограда или вишни; свекольный сок — нет.']};
   w.querySelectorAll('.pt-btns button').forEach(function(b){b.addEventListener('click',function(){
     w.querySelectorAll('.pt-btns button').forEach(function(z){z.classList.toggle('on',z===b)});
     var d=D[b.dataset.t];w.querySelectorAll('.pt-org').forEach(function(o){o.classList.remove('on')});
@@ -2301,7 +2301,7 @@ document.querySelectorAll('.w-ptype').forEach(function(w){
 });
 document.querySelectorAll('.w-beet').forEach(function(w){
   var on={},out=w.querySelector('[data-out]'),fill=w.querySelector('[data-fill]'),li=w.querySelectorAll('.bt-steps li'),k=0;
-  var NO={stone:'При камнях в почках — нельзя: в свёкле оксалаты.',diab:'При диабете не нужен: у людей с диабетом 2 типа давление он не снижал.',low:'При низком давлении не пить: сок снижает давление.'};
+  var NO={stone:'При камнях в почках — нельзя: в свёкле много щавелевой кислоты, из неё и растут камни.',diab:'При диабете не нужен: у людей с диабетом 2 типа давление он не снижал.',low:'При низком давлении не пить: сок снижает давление.'};
   function upd(){var msg=[];for(var z in on)if(on[z])msg.push(NO[z]);
     if(msg.length){out.className='bt-out n';out.textContent=msg.join(' ');fill.style.height='0';w.classList.add('stop')}
     else{out.className='bt-out y';out.textContent='Можно: по ⅓ стакана после еды 3 раза в день, первые дни — 1–2 столовые ложки. Курс 1–2 месяца.';fill.style.height='33%';w.classList.remove('stop')}}
@@ -2347,7 +2347,7 @@ document.querySelectorAll('.w-sweat').forEach(function(w){
     var urine=1-.6*cur,sweat=cur;
     x.fillStyle='#E0B23B';x.fillRect(bx,60,320*urine,34);x.fillStyle='#3B82C4';x.fillRect(bx,110,320*sweat,34);
     x.fillStyle=ink;x.fillText('почки, с мочой',bx+8,83);x.fillStyle=sweat>.3?'#fff':ink;x.fillText('кожа, с потом',bx+8,133);
-    x.fillStyle=mut;x.font='15px '+sans;x.fillText(cur>.5?'Почкам меньше работы':'Почки работают за двоих',bx,180);
+    x.fillStyle=mut;x.font='15px '+sans;x.fillText(cur>.5?'Почкам меньше работы':'Воду и соль выводят только почки',bx,180);
   }
   if(RM)draw();else(function loop(){draw();requestAnimationFrame(loop)})();
 });
@@ -2357,7 +2357,7 @@ document.querySelectorAll('.w-sweat').forEach(function(w){
 (function(){
 document.querySelectorAll('.w-swing').forEach(function(w){
   var beam=w.querySelector('[data-beam]'),out=w.querySelector('[data-out]');
-  var S=[[-12,'','Два месяца кислого: Бальзам и квасы к еде. Желудок крепнет — только потом выводят соли.'],
+  var S=[[-12,'','Два месяца кислого: Бальзам и квасы к еде. Только потом, по Болотову, выводят соли.'],
          [12,'blue','Месяц вывода солей: чай из корней подсолнуха, внутри месяца — куриная желчь и сок чёрной редьки. Бальзама, квасов и уксуса внутрь нет.'],
          [-12,'','Снова кислое: Бальзам и квасы к еде, при высоком давлении — свекольный сок.']];
   function set(i){beam.style.transform='rotate('+S[i][0]+'deg)';out.className='sg-out '+S[i][1];out.textContent=S[i][2];
@@ -2373,7 +2373,7 @@ document.querySelectorAll('.w-pause').forEach(function(w){
          ['Щепотка соли в дни чая',1,'Можно: в дни чая еда приятно солёная.'],
          ['Уксус в утренней воде',0,'Убрать на месяц.'],
          ['Коротко растереть кожу разведённым уксусом',1,'Можно.'],
-         ['Уксусный компресс',0,'Нет: на ощелоченном теле, по Болотову, «будет вызывать ожоги».'],
+         ['Уксусный компресс',0,'Нет: после щелочных чаёв, по Болотову, «будет вызывать ожоги».'],
          ['Сельдь и острое',0,'Убрать на месяц.'],
          ['Чай шиповника без уксуса в бане',1,'Можно — вместо кваса.'],
          ['Свекольный сок',0,'Убрать на месяц; вернуть после.']];
