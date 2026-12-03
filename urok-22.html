@@ -665,12 +665,65 @@ article p.warn b{color:var(--bad)}
 .st-grid div.y{background:var(--good-soft);border-color:var(--good)}.st-grid div.n{background:var(--bad-soft);border-color:var(--bad)}
 .st-grid div b{display:block;font-size:15px}
 @keyframes stIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Живые картинки урока 24. */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.tg button{font:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--wbg);color:var(--ink);cursor:pointer}
+.tg button b{display:block;font-size:16px}.tg button span{font-size:14px;color:var(--muted)}
+.tg button.on{background:var(--good);border-color:var(--good);color:#fff}.tg button.on span{color:#fff}
+.tg button.on b::before{content:"✓ "}
+.sb-out{border-radius:14px;padding:14px 16px;font:17px/1.45 var(--sans);color:var(--ink);margin:10px 0;animation:sbIn .35s ease both}
+.sb-out.y{background:var(--good-soft);border:2px solid var(--good)}.sb-out.n{background:var(--bad-soft);border:2px solid var(--bad)}.sb-out.m{background:var(--accent-soft);border:2px solid var(--accent)}
+.sb-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0;margin:0;list-style:none;counter-reset:s}
+.sb-steps li{border-radius:10px;padding:8px;font:14px/1.3 var(--sans);text-align:center;background:var(--wbg);border:1.5px solid var(--line);transition:all .4s}
+.sb-steps li.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sb-steps li:nth-child(2).on{background:#3B82C4;border-color:#3B82C4;color:#fff}
+.w-sbath.stop .sb-steps{opacity:.3}
+@media(max-width:560px){.sb-steps{grid-template-columns:1fr 1fr}}
+@keyframes sbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Живые картинки урока 25. */
+.fw-row{display:flex;gap:18px;align-items:center}
+.fw-term{position:relative;width:46px;height:200px;border:3px solid var(--organ-edge);border-radius:23px;background:var(--wbg);flex:none;overflow:hidden}
+.fw-term i{position:absolute;left:0;right:0;bottom:0;background:var(--good);transition:height .3s,background .3s}
+.fw-term b{position:absolute;left:52px;top:8px;white-space:nowrap;font:700 20px var(--sans);color:var(--ink)}
+.fw-term{overflow:visible}
+.fw-side{flex:1;min-width:0;padding-left:50px}
+.fw-side input[type=range]{width:100%;height:36px;accent-color:var(--accent)}
+.fw-out{border-radius:14px;padding:12px 14px;font:17px/1.45 var(--sans);color:var(--ink);margin-top:8px}
+.fw-out.y{background:var(--good-soft);border:2px solid var(--good)}.fw-out.n{background:var(--bad-soft);border:2px solid var(--bad)}.fw-out.c{background:#E3EEF8;border:2px solid #3B82C4}
+.fc-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fc-foot{position:relative;width:170px;flex:none}
+.fc-foot svg{width:100%;display:block}
+.fc-dot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:var(--accent);color:var(--on-accent);font:700 17px var(--sans);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:fcPulse 2s infinite}
+.fc-dot.on{background:var(--good);animation:none}
+.fc-out{flex:1;min-width:200px;font:17px/1.5 var(--sans);color:var(--ink);background:var(--accent-soft);border-radius:14px;padding:14px 16px}
+.fc-out b{display:block;font-size:18px;margin-bottom:4px}
+.fc-alarm{margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--bad-soft);border:2px solid var(--bad);font:16px/1.45 var(--sans);color:var(--ink)}
+@keyframes fcPulse{50%{box-shadow:0 0 0 8px rgba(0,0,0,0)}0%{box-shadow:0 0 0 0 rgba(200,80,60,.45)}}
+/* Живые картинки урока 26. */
+.pl-plate{position:relative;width:min(320px,90%);aspect-ratio:1;margin:12px auto;border-radius:50%;background:var(--wbg);border:10px solid var(--line);box-shadow:inset 0 0 0 3px var(--organ-edge);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:6px;padding:28px}
+.pl-plate span{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:50%;font:600 14px/1.15 var(--sans);color:var(--ink);transition:all .5s;position:relative}
+.pl-plate span[data-g=meat]{background:#F2C9B8}.pl-plate span[data-g=bread]{background:#F3DFA8}.pl-plate span[data-g=grain]{background:#EADBC4}.pl-plate span[data-g=veg]{background:#CFE5BF}.pl-plate span[data-g=sweet]{background:#F5C6D6}
+.pl-plate span.x{opacity:.35;filter:grayscale(1)}.pl-plate span.x::after{content:"✕";position:absolute;font-size:44px;color:var(--bad);opacity:.9}
+.pl-spice{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:34px}
+.pl-spice i{font:600 14px var(--sans);font-style:normal;padding:5px 10px;border-radius:20px;background:var(--good-soft);border:1.5px solid var(--good);color:var(--ink);opacity:0;transform:scale(.6);transition:all .4s}
+.w-plate26.bol .pl-spice i{opacity:1;transform:none}
+.hg-bar{position:relative;height:42px;border-radius:21px;background:var(--wbg);border:2px solid var(--line);overflow:hidden;margin-bottom:10px}
+.hg-bar i{position:absolute;left:0;top:0;bottom:0;width:10%;background:var(--good);transition:width 1.4s ease,background 1s}
+.hg-bar b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 17px var(--sans);color:var(--ink)}
+/* Живые картинки урока 27. */
+.tx-clock{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.tx-clock b{font:700 34px var(--sans);color:var(--ink)}.tx-clock span{font:16px var(--sans);color:var(--muted)}
+.w-thyrox input[type=range]{width:100%;height:36px;accent-color:var(--accent)}
+.tx-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.tx-list li{border-radius:12px;padding:10px 12px;font:16px/1.4 var(--sans);color:var(--ink);border:1.5px solid var(--line);transition:all .35s}
+.tx-list li.y{background:var(--good-soft);border-color:var(--good)}.tx-list li.n{background:var(--bad-soft);border-color:var(--bad);opacity:.85}
+.tx-list li b{margin-right:6px}
 </style></head><body>
 <div id="v-put">
   <div class="put-hero gut"><div class="in">
     <div>
       <div class="ey">Учебник по системе Болотова</div>
-      <h1>Система Болотова за 29 уроков</h1>
+      <h1>Система Болотова за 32 уроков</h1>
       <p>Таблетки от давления, от желудка, от суставов — и с каждым годом их всё больше. Болотов предлагал начинать с другого конца: с того, как вы едите. Он считал, что почти все эти болезни идут от желудка. В уроках — что делать дома каждый день, чтобы желудок работал как надо, давление и суставы напоминали о себе всё реже, а вы болели меньше и чувствовали себя лучше.</p>
       <a class="btn hero-go" data-hero href="index.html#urok">Начать урок 1</a>
       <p class="pv">Режим просмотра: готовые уроки открыты без теста.</p>
@@ -680,18 +733,18 @@ article p.warn b{color:var(--bad)}
   <div class="put gut">
     <h2>Как проходить урок</h2>
     <ol class="how"><li><b>Читайте</b><span>Урок идёт 10–20 минут, читать удобно и с телефона.</span></li><li><b>Нажимайте на картинки</b><span>Где видите розовую плашку «Нажмите», картинка оживает и показывает, что происходит в теле.</span></li><li><b>Отвечайте «Проверьте себя»</b><span>Вопросы по ходу текста. Они не в зачёт — только чтобы понять, всё ли ясно.</span></li><li><b>Сдайте тест</b><span>В конце 15 вопросов. Ответили правильно на 12 — открывается следующий урок. Не вышло — перечитайте и пройдите ещё раз, попыток сколько угодно.</span></li></ol>
-    <p class="how-note">Пройдено уроков: <b data-s-done>0 из 29</b>. Отметки хранятся в этом браузере — открывайте учебник с того же телефона или компьютера.</p>
+    <p class="how-note">Пройдено уроков: <b data-s-done>0 из 32</b>. Отметки хранятся в этом браузере — открывайте учебник с того же телефона или компьютера.</p>
     <h2>Уроки</h2>
     <ol class="path">
       <li class="part">Основа системы</li><li class="node" data-n="1"><span class="dot">1</span><span class="lbl"><span class="un">Урок 1</span><b>Цель системы</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="2"><span class="dot">2</span><span class="lbl"><span class="un">Урок 2</span><b>Откуда болезни</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="3"><span class="dot">3</span><span class="lbl"><span class="un">Урок 3</span><b>Что мешает телу обновляться</b><small></small></span><span class="gob">Открыть урок</span></li>
       <li class="part">Инструменты и правила</li><li class="node" data-n="4"><span class="dot">4</span><span class="lbl"><span class="un">Урок 4</span><b>Как заставить желудок работать в полную силу</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="5"><span class="dot">5</span><span class="lbl"><span class="un">Урок 5</span><b>Почему больной орган сам не выздоравливает и как ему помочь</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="6"><span class="dot">6</span><span class="lbl"><span class="un">Урок 6</span><b>Почему крокодил не болеет и как из этого появился Бальзам</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="7"><span class="dot">7</span><span class="lbl"><span class="un">Урок 7</span><b>Как щепотка соли помогает от изжоги, вздутия и простуды</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="8"><span class="dot">8</span><span class="lbl"><span class="un">Урок 8</span><b>Домашний квас на травах: как поставить и что он даёт</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="9"><span class="dot">9</span><span class="lbl"><span class="un">Урок 9</span><b>Квашеные овощи против вздутия и тяжести в животе</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="10"><span class="dot">10</span><span class="lbl"><span class="un">Урок 10</span><b>Горькое и острое — для поджелудочной, печени и сахара</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="11"><span class="dot">11</span><span class="lbl"><span class="un">Урок 11</span><b>Еда без диет: что есть, на чём жарить и чего избегать</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="12"><span class="dot">12</span><span class="lbl"><span class="un">Урок 12</span><b>В каком порядке есть и с чем, чтобы не было тяжести</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="13"><span class="dot">13</span><span class="lbl"><span class="un">Урок 13</span><b>Пропотеть и прогреться: баня и ванна для почек, сердца и суставов</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="14"><span class="dot">14</span><span class="lbl"><span class="un">Урок 14</span><b>Как вернуть коже молодость солью, Бальзамом и уксусом</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="15"><span class="dot">15</span><span class="lbl"><span class="un">Урок 15</span><b>Распорядок на каждый день и 15 признаков, что вам становится лучше</b><small></small></span><span class="gob">Открыть урок</span></li>
-      <li class="part">Болезни по системам тела</li><li class="node" data-n="16"><span class="dot">16</span><span class="lbl"><span class="un">Урок 16</span><b>Почему изжога не от лишней кислоты и как от неё избавиться</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="17"><span class="dot">17</span><span class="lbl"><span class="un">Урок 17</span><b>Запор без слабительных: как помочь кишке работать самой</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="18"><span class="dot">18</span><span class="lbl"><span class="un">Урок 18</span><b>Понос и «дисбактериоз»: как вернуть кишке порядок</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="19"><span class="dot">19</span><span class="lbl"><span class="un">Урок 19</span><b>Колит: как успокоить кишку едой, квасом и солью</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="20"><span class="dot">20</span><span class="lbl"><span class="un">Урок 20</span><b>Почему приживаются паразиты и как не оставить им места</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="21"><span class="dot">21</span><span class="lbl"><span class="un">Урок 21</span><b>Как помочь печени: еда, травы и чего избегать</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="22"><span class="dot">22</span><span class="lbl"><span class="un">Урок 22</span><b>Камни в желчном пузыре: откуда берутся и что делать</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="23"><span class="dot">23</span><span class="lbl"><span class="un">Урок 23</span><b>Поджелудочная и панкреатит: как её разгрузить</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="24"><span class="dot">24</span><span class="lbl"><span class="un">Урок 24</span><b>Сахар и обмен</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="25"><span class="dot">25</span><span class="lbl"><span class="un">Урок 25</span><b>Сердце и сосуды</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="26"><span class="dot">26</span><span class="lbl"><span class="un">Урок 26</span><b>Почки и суставы</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="27"><span class="dot">27</span><span class="lbl"><span class="un">Урок 27</span><b>Кожа и нервы</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="28"><span class="dot">28</span><span class="lbl"><span class="un">Урок 28</span><b>Лёгкие, женское и мужское, зубы, глаза</b><small></small></span><span class="gob">Открыть урок</span></li>
-      <li class="part">Итог</li><li class="node" data-n="29"><span class="dot">29</span><span class="lbl"><span class="un">Урок 29</span><b>Почему не как в больнице</b><small></small></span><span class="gob">Открыть урок</span></li>
+      <li class="part">Болезни по системам тела</li><li class="node" data-n="16"><span class="dot">16</span><span class="lbl"><span class="un">Урок 16</span><b>Почему изжога не от лишней кислоты и как от неё избавиться</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="17"><span class="dot">17</span><span class="lbl"><span class="un">Урок 17</span><b>Запор без слабительных: как помочь кишке работать самой</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="18"><span class="dot">18</span><span class="lbl"><span class="un">Урок 18</span><b>Понос и «дисбактериоз»: как вернуть кишке порядок</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="19"><span class="dot">19</span><span class="lbl"><span class="un">Урок 19</span><b>Колит: как успокоить кишку едой, квасом и солью</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="20"><span class="dot">20</span><span class="lbl"><span class="un">Урок 20</span><b>Почему приживаются паразиты и как не оставить им места</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="21"><span class="dot">21</span><span class="lbl"><span class="un">Урок 21</span><b>Как помочь печени: еда, травы и чего избегать</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="22"><span class="dot">22</span><span class="lbl"><span class="un">Урок 22</span><b>Камни в желчном пузыре: откуда берутся и что делать</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="23"><span class="dot">23</span><span class="lbl"><span class="un">Урок 23</span><b>Поджелудочная и панкреатит: как её разгрузить</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="24"><span class="dot">24</span><span class="lbl"><span class="un">Урок 24</span><b>Сахар в крови: что есть и пить, чтобы он снижался</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="25"><span class="dot">25</span><span class="lbl"><span class="un">Урок 25</span><b>Жгут и немеют ноги при диабете: как помочь стопам</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="26"><span class="dot">26</span><span class="lbl"><span class="un">Урок 26</span><b>Как похудеть без голода: что меняет порядок еды</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="27"><span class="dot">27</span><span class="lbl"><span class="un">Урок 27</span><b>Щитовидка работает слабо: как помочь ей усваивать йод</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="28"><span class="dot">28</span><span class="lbl"><span class="un">Урок 28</span><b>Сердце и сосуды</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="29"><span class="dot">29</span><span class="lbl"><span class="un">Урок 29</span><b>Почки и суставы</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="30"><span class="dot">30</span><span class="lbl"><span class="un">Урок 30</span><b>Кожа и нервы</b><small></small></span><span class="gob">Открыть урок</span></li><li class="node" data-n="31"><span class="dot">31</span><span class="lbl"><span class="un">Урок 31</span><b>Лёгкие, женское и мужское, зубы, глаза</b><small></small></span><span class="gob">Открыть урок</span></li>
+      <li class="part">Итог</li><li class="node" data-n="32"><span class="dot">32</span><span class="lbl"><span class="un">Урок 32</span><b>Почему не как в больнице</b><small></small></span><span class="gob">Открыть урок</span></li>
     </ol>
   </div>
 </div>
 <div id="v-urok" hidden>
-  <div class="top"><div class="in gut"><a href="#put">← Все уроки</a><span>Урок 22 из 29</span><span data-left>≈ 11 мин</span></div><div class="rprog"><i data-rp></i></div></div>
+  <div class="top"><div class="in gut"><a href="#put">← Все уроки</a><span>Урок 22 из 32</span><span data-left>≈ 11 мин</span></div><div class="rprog"><i data-rp></i></div></div>
   <div class="cover gut">
     <div><div class="ey">Урок 22 · Болезни · пищеварение</div><h1>Камни в желчном пузыре: откуда берутся и что делать</h1>
       <p>Холецистит, песок и камни: почему, по Болотову, они растут, как их растворяют за 8 недель и как жить без пузыря.</p>
@@ -2047,10 +2100,128 @@ document.querySelectorAll('.w-attack').forEach(function(w){
   pick(w,function(b){set(b.dataset.a)});set('calm');
 });
 })();
+
+/* Живые картинки урока 24. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+document.querySelectorAll('.w-sugar').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),on={},cur=1,goal=1;
+  var CUT={order:.3,sour:.15,bitter:.15,walk:.2};
+  var TXT={0:'Обед без привычек: сахар резко подскакивает, потом проваливается — и снова тянет есть.',1:'Уже лучше: скачок ниже.',2:'Скачок заметно ниже и плавнее.',3:'Почти ровная линия.',4:'Все четыре привычки: сахар поднимается плавно и невысоко — так и бережём сосуды.'};
+  w.querySelectorAll('.tg button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;on[k]=!on[k];b.classList.toggle('on',on[k]);
+    goal=1;var n=0;for(var z in on)if(on[z]){goal-=CUT[z];n++}cap.textContent=TXT[n];if(RM)draw()})});
+  cap.textContent=TXT[0];
+  function draw(){
+    cur+=(goal-cur)*(RM?1:.06);x.clearRect(0,0,W,H);
+    var base=H-40,top=30,ink=css('--muted'),bad=css('--bad'),good=css('--good');
+    x.strokeStyle=css('--line');x.lineWidth=1;x.setLineDash([6,6]);x.beginPath();x.moveTo(40,base-55);x.lineTo(W-20,base-55);x.stroke();x.setLineDash([]);
+    x.fillStyle=ink;x.font='600 14px '+css('--sans');x.fillText('норма',W-70,base-62);x.fillText('обед',40,H-14);x.fillText('через 3 часа',W-120,H-14);
+    var peak=(base-55-top)*cur;
+    x.beginPath();x.lineWidth=5;x.strokeStyle=cur>.6?bad:good;
+    for(var i=0;i<=100;i++){var t=i/100,px=40+t*(W-60);
+      var y=base-55-peak*Math.exp(-Math.pow((t-.25-(1-cur)*.08)/(.1+(1-cur)*.12),2))+(cur>.6?18*cur*Math.exp(-Math.pow((t-.6)/.08,2)):0);
+      i?x.lineTo(px,y):x.moveTo(px,y)}
+    x.stroke();
+  }
+  if(RM)draw();else(function loop(){draw();requestAnimationFrame(loop)})();
+});
+document.querySelectorAll('.w-sbath').forEach(function(w){
+  var out=w.querySelector('[data-out]'),li=w.querySelectorAll('.sb-steps li'),k=0,mode='ok',tm;
+  var D={low:['m','Сначала съесть кусок хлеба, потом мерить снова. В парилке может упасть ещё ниже.'],
+         ok:['y','Можно. Сладковатый чай на полыни или створках фасоли и фрукты — в перерывах; после бани сахар перемерить. На инсулине и таблетках сладкий сок — под рукой.'],
+         high:['n','Сегодня в баню не идти.']};
+  function set(m){mode=m;out.className='sb-out '+D[m][0];out.textContent=D[m][1];w.classList.toggle('stop',m==='high')}
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');set(b.dataset.s)})});
+  set('ok');
+  function tick(){li.forEach(function(l,i){l.classList.toggle('on',mode!=='high'&&i===k)});k=(k+1)%li.length}
+  tick();if(!RM)tm=setInterval(tick,1600);
+});
+})();
+
+/* Живые картинки урока 25. */
+(function(){
+document.querySelectorAll('.w-footwater').forEach(function(w){
+  var r=w.querySelector('[data-r]'),fill=w.querySelector('[data-fill]'),deg=w.querySelector('[data-deg]'),out=w.querySelector('[data-out]');
+  function set(){var v=+r.value;fill.style.height=((v-30)/20*90+8)+'%';deg.textContent=v+' °C';
+    var c,t;
+    if(v<=37){c='c';t='Прохладно. Стопам с нейропатией холод нельзя — холода они тоже не чувствуют. Нужна тёплая, около 40 °C.';fill.style.background='#3B82C4'}
+    else if(v<=41){c='y';t='Так — около 40 °C. 10 минут, не дольше; потом вытереть насухо и осмотреть стопы.';fill.style.background='var(--good)'}
+    else{c='n';t='Горячо. Рука терпит, а стопа ожога не почувствует — такие ожоги кончаются ампутациями. Остудить до 40 °C.';fill.style.background='var(--bad)'}
+    out.className='fw-out '+c;out.textContent=t}
+  r.addEventListener('input',set);set();
+});
+document.querySelectorAll('.w-footcheck').forEach(function(w){
+  var out=w.querySelector('[data-out]');
+  var D={toes:['1. Между пальцами','Вытереть насухо после воды. Кремом между пальцами не мазать — там кожа мокнет.'],
+    sole:['2. Подошва','Осмотреть зеркалом, если трудно нагнуться: ранку, которую стопа не чувствует, видно только глазами.'],
+    heel:['3. Пятка','Сухую кожу и трещинки — кремом. Трещина появилась — показать в тот же день.'],
+    edge:['4. Края и обувь','Нет ли натёртостей и покраснения от обуви. Обувь — мягкая, по ноге; босиком не ходить.']};
+  w.querySelectorAll('.fc-dot').forEach(function(b){b.addEventListener('click',function(){b.classList.add('on');var d=D[b.dataset.p];out.innerHTML='<b>'+d[0]+'</b>'+d[1]})});
+});
+})();
+
+/* Живые картинки урока 26. */
+(function(){
+document.querySelectorAll('.w-plate26').forEach(function(w){
+  var sp=w.querySelectorAll('.pl-plate span'),cap=w.querySelector('[data-cap]');
+  var S={now:{meat:84,bread:84,grain:84,veg:70,sweet:70},diet:{meat:84,bread:84,grain:84,veg:70,sweet:70},bol:{meat:76,bread:46,grain:50,veg:62,sweet:36}};
+  var X={diet:['bread','grain','sweet']};
+  var C={now:'Обычная тарелка: всего много.',diet:'Жёсткая диета: целые группы убраны. Вес уходит на время — Болотов называл это «способом сохранить болезнь до старости».',
+    bol:'Как у Болотова: ничего не убрано, всего меньше; мясо и рыба — первыми, к еде — соль, перец, уксус, горчица, хрен. Тогда даже небольшая еда полностью усваивается.'};
+  function set(m){w.classList.toggle('bol',m==='bol');sp.forEach(function(s){var g=s.dataset.g,z=S[m][g];s.style.width=s.style.height=z+'px';s.classList.toggle('x',(X[m]||[]).indexOf(g)>=0)});cap.textContent=C[m]}
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');set(b.dataset.m)})});
+  set('now');
+});
+document.querySelectorAll('.w-hunger').forEach(function(w){
+  var bar=w.querySelector('[data-bar]'),lab=w.querySelector('[data-lab]'),cap=w.querySelector('[data-cap]');
+  var D={want:[85,'var(--bad)','Хочется есть','Не к холодильнику — к шарикам свекольного жмыха.'],
+    zhmyh:[12,'var(--good)','Голод ушёл','Глотать шарики, пока голод не уйдёт, — до 2–3 ст. л. Потом не есть, пока аппетит не появится вновь.'],
+    still:[60,'var(--accent)','Всё ещё хочется','Желание есть не проходит — есть как обычно: белок первым, с солью и уксусом.']};
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');var d=D[b.dataset.h];bar.style.width=d[0]+'%';bar.style.background=d[1];lab.textContent=d[2];cap.textContent=d[3]})});
+});
+})();
+
+/* Живые картинки урока 27. */
+(function(){
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#999'}
+document.querySelectorAll('.w-iodine').forEach(function(w){
+  var cv=w.querySelector('canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cap=w.querySelector('[data-cap]'),salt=false,glow=0,P=[];
+  for(var i=0;i<14;i++)P.push({t:i/14,k:Math.random()});
+  var C={no:'Без соли сока мало — по Болотову, йод из еды усваивается плохо и большей частью проходит мимо железы.',yes:'Соль после еды запускает желудочный сок — и, по Болотову, «йод хорошо усваивается»: он идёт в щитовидку.'};
+  w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.seg button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');salt=b.dataset.s==='yes';cap.textContent=C[b.dataset.s]})});
+  cap.textContent=C.no;
+  function draw(){
+    glow+=((salt?1:0)-glow)*(RM?1:.04);x.clearRect(0,0,W,H);
+    var org=css('--organ'),edge=css('--organ-edge'),ink=css('--muted'),io='#7B5EA7';
+    x.fillStyle=org;x.strokeStyle=edge;x.lineWidth=3;x.beginPath();x.ellipse(130,140,95,50,0,0,7);x.fill();x.stroke();
+    x.save();x.translate(560,70);x.fillStyle='rgba(123,94,167,'+(.15+.45*glow)+')';x.strokeStyle=edge;
+    x.beginPath();x.ellipse(-38,0,34,44,-.2,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(38,0,34,44,.2,0,7);x.fill();x.stroke();x.fillRect(-10,-8,20,16);x.restore();
+    if(glow>.5){x.fillStyle=css('--good');x.font='700 16px '+css('--sans');x.fillText('+ йод',600,140)}
+    P.forEach(function(p){if(!RM)p.t+=.006;if(p.t>1){p.t=0;p.k=Math.random()}
+      var goIn=p.k<(salt?.85:.2),sx=150,sy=140,px,py;
+      if(goIn){px=sx+(560-sx)*p.t;py=sy-70*Math.sin(p.t*Math.PI/2)-0*p.t}else{px=sx+(W-sx)*p.t;py=sy+30*p.t}
+      x.fillStyle=io;x.beginPath();x.arc(px,py,6,0,7);x.fill()});
+    if(salt){for(var s=0;s<6;s++){x.fillStyle='#fff';x.strokeStyle=ink;x.lineWidth=1;x.fillRect(90+s*14,90+((s*7)%11),7,7);x.strokeRect(90+s*14,90+((s*7)%11),7,7)}}
+    x.fillStyle=ink;x.font='600 15px '+css('--sans');x.fillText('желудок',95,205);x.fillText('щитовидка',520,20);x.fillText('мимо',W-60,H-20);
+  }
+  if(RM)draw();else(function loop(){draw();requestAnimationFrame(loop)})();
+  if(RM)w.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',draw)});
+});
+document.querySelectorAll('.w-thyrox').forEach(function(w){
+  var r=w.querySelector('[data-r]'),clk=w.querySelector('[data-clock]'),aft=w.querySelector('[data-after]'),ul=w.querySelector('[data-list]');
+  var I=[[0,'Стакан воды','запить таблетку'],[1,'Жмых','через час, в 7:00'],[1,'Завтрак и Бальзам','не раньше чем через час; по примеру — в 8:00'],[4,'Кальций и железо','через 4 часа, в 12:00']];
+  function set(){var h=+r.value,m=6*60+h*60;clk.textContent=Math.floor(m/60)+':'+(m%60?'30':'00');
+    aft.textContent=h?('прошло '+String(h).replace('.',',')+' ч'):'только что выпили';
+    ul.innerHTML=I.map(function(i){var ok=h>=i[0];return '<li class="'+(ok?'y':'n')+'"><b>'+(ok?'✓ можно':'✕ рано')+'</b>'+i[1]+' — '+i[2]+'</li>'}).join('')}
+  r.addEventListener('input',set);set();
+});
+})();
 </script>
 <script>
 (function(){
-var PREVIEW=true,QUIZ={"num": 22, "title": "Камни в желчном пузыре: откуда берутся и что делать", "sections": ["zhelchnyy-puzyr"], "pass": 12, "note": "Урок 22 сайта (глава «Желчный пузырь и камни» урока 11 учебника, Ира 02.12.2026): 2 вопроса из старого теста + 13 новых.", "questions": [{"q": "Схема желчного пузыря. Откуда, по Болотову, берутся камни?", "options": ["Из стоячей желчи", "Из жира в еде", "Из солей, которые выпадают в щелочной желчи", "Из холодной воды"], "correct": 2, "explanation": "Причиной Болотов считал открытый привратник. Поэтому сначала восстанавливают желудок и кишку, потом растворяют камни."}, {"q": "Камни в желчном пузыре. Когда, по Наумову, начинают желчь птиц?", "options": ["Сразу, в первый день", "С первой недели, вместе с квасом на чистотеле", "На 7–8-й неделе: после 3 недель желудка и 3 недель сока чёрной редьки", "Когда камни начнут болеть"], "correct": 2, "explanation": "Желчь птиц — 7–14 дней; еда пресная, Бальзам и квасы не пьют, обед и ужин — растительные."}, {"q": "Что Болотов считал причиной холециститов и камней?", "options": ["Жирную еду", "Незакрытый привратник", "Холод", "Сладкое"], "correct": 1, "explanation": "Поэтому сначала восстанавливают желудок."}, {"q": "Сколько недель сначала восстанавливают желудок и кишку при камнях?", "options": ["Один день", "3 недели: квас на чистотеле, Бальзам, жмых", "Полгода", "Не восстанавливают"], "correct": 1, "explanation": "Потом — сок чёрной редьки, потом — желчь птиц."}, {"q": "Что, по Болотову, растворяет камни в желчном пузыре?", "options": ["Растительное масло", "Сок и жмых чёрной редьки, потом желчь птиц", "Уксус", "Лимон"], "correct": 1, "explanation": "Камни — щелочные соли, и растворяют их щелочами: «подобное растворяется подобным»."}, {"q": "С какой дозы начинают сок чёрной редьки?", "options": ["Со стакана", "С 1 ч. л. через 30–40 минут после еды; боль терпимая — до 2 ст. л., боли нет — до ½ стакана", "С литра", "С капли раз в неделю"], "correct": 1, "explanation": "Это сильное желчегонное: в начале курса может болеть печень."}, {"q": "Заболела печень на соке редьки. Что делать?", "options": ["Бросить всё", "Водяную грелку на печень; боль терпимая — продолжать", "Выпить больше", "Холод на живот"], "correct": 1, "explanation": "«Обычно боль ощущается только в начале процедур, потом состояние нормализуется»."}, {"q": "Какая еда в недели сока редьки и желчи птиц?", "options": ["Острая и кислая", "Пресная: соль на язык не брать, без уксуса, острого, сельди и кислых пар", "Только мясо", "Голод"], "correct": 1, "explanation": "Бальзам и квасы в эти недели не пьют: кислое нейтрализует щелочные средства."}, {"q": "Сколько капель желчи птиц в сутки — самое большее?", "options": ["Сколько хочется", "Не больше 40 капель, курс 7–14 дней", "Стакан", "Одна капля в месяц"], "correct": 1, "explanation": "По 2 капли в хлебном шарике, 2–5 шариков через 30–40 минут после еды."}, {"q": "Когда снова начинают Бальзам и квасы после курса?", "options": ["Сразу после сока", "После курса желчи птиц и ещё 1–2 недель растительной еды", "Никогда", "Через год"], "correct": 1, "explanation": "Потом организм снова «окисляют» квасами."}, {"q": "Можно ли Вермидол при камнях?", "options": ["Да", "Нет — при камнях вместо него курс чёрной редьки", "Только с соком", "Двойную дозу"], "correct": 1, "explanation": "Вермидол — когда камней нет."}, {"q": "Сок петрушки при холецистите — как?", "options": ["Стаканами", "2–3 ст. л. через 20–30 минут после еды; хранить не дольше суток", "Натощак литр", "Не пить"], "correct": 1, "explanation": "Корень петрушки — не при камнях в почках."}, {"q": "Как есть, если желчного пузыря нет?", "options": ["Раз в день много", "Понемногу 4–6 раз в день; жмых 30 шариков натощак месяц; щепотка соли сразу после еды", "Только жидкое", "Голодать"], "correct": 1, "explanation": "Без пузыря желчь течёт постоянно; лишнюю собирает жмых. Сок редьки и желчь птиц не нужны."}, {"q": "«Выгонять камни» растительным маслом — можно?", "options": ["Да, стаканом", "Нет — так не делаем", "Только оливковым", "Только на ночь"], "correct": 1, "explanation": "Это опасно и в системе не используется."}, {"q": "Сильная боль справа не проходит, желтуха, тёмная моча, температура. Что делать?", "options": ["Терпеть", "Сок редьки, желчь птиц и другие соки прекратить — камень мог сдвинуться, это срочно", "Выпить ещё сока", "Грелку на ночь"], "correct": 1, "explanation": "Помощь нужна сразу."}], "next": {"title": "Поджелудочная и панкреатит: как её разгрузить", "url": "urok-23.html#urok"}},N=22,READY={"1": "index.html", "2": "urok-2.html", "3": "urok-3.html", "4": "urok-4.html", "5": "urok-5.html", "6": "urok-6.html", "7": "urok-7.html", "8": "urok-8.html", "9": "urok-9.html", "10": "urok-10.html", "11": "urok-11.html", "12": "urok-12.html", "13": "urok-13.html", "14": "urok-14.html", "15": "urok-15.html", "16": "urok-16.html", "17": "urok-17.html", "18": "urok-18.html", "19": "urok-19.html", "20": "urok-20.html", "21": "urok-21.html", "22": "urok-22.html", "23": "urok-23.html"},MINS=11,TITLES=["Цель системы", "Откуда болезни", "Что мешает телу обновляться", "Как заставить желудок работать в полную силу", "Почему больной орган сам не выздоравливает и как ему помочь", "Почему крокодил не болеет и как из этого появился Бальзам", "Как щепотка соли помогает от изжоги, вздутия и простуды", "Домашний квас на травах: как поставить и что он даёт", "Квашеные овощи против вздутия и тяжести в животе", "Горькое и острое — для поджелудочной, печени и сахара", "Еда без диет: что есть, на чём жарить и чего избегать", "В каком порядке есть и с чем, чтобы не было тяжести", "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "Как вернуть коже молодость солью, Бальзамом и уксусом", "Распорядок на каждый день и 15 признаков, что вам становится лучше", "Почему изжога не от лишней кислоты и как от неё избавиться", "Запор без слабительных: как помочь кишке работать самой", "Понос и «дисбактериоз»: как вернуть кишке порядок", "Колит: как успокоить кишку едой, квасом и солью", "Почему приживаются паразиты и как не оставить им места", "Как помочь печени: еда, травы и чего избегать", "Камни в желчном пузыре: откуда берутся и что делать", "Поджелудочная и панкреатит: как её разгрузить", "Сахар и обмен", "Сердце и сосуды", "Почки и суставы", "Кожа и нервы", "Лёгкие, женское и мужское, зубы, глаза", "Почему не как в больнице"];
+var PREVIEW=true,QUIZ={"num": 22, "title": "Камни в желчном пузыре: откуда берутся и что делать", "sections": ["zhelchnyy-puzyr"], "pass": 12, "note": "Урок 22 сайта (глава «Желчный пузырь и камни» урока 11 учебника, Ира 02.12.2026): 2 вопроса из старого теста + 13 новых.", "questions": [{"q": "Схема желчного пузыря. Откуда, по Болотову, берутся камни?", "options": ["Из стоячей желчи", "Из жира в еде", "Из солей, которые выпадают в щелочной желчи", "Из холодной воды"], "correct": 2, "explanation": "Причиной Болотов считал открытый привратник. Поэтому сначала восстанавливают желудок и кишку, потом растворяют камни."}, {"q": "Камни в желчном пузыре. Когда, по Наумову, начинают желчь птиц?", "options": ["Сразу, в первый день", "С первой недели, вместе с квасом на чистотеле", "На 7–8-й неделе: после 3 недель желудка и 3 недель сока чёрной редьки", "Когда камни начнут болеть"], "correct": 2, "explanation": "Желчь птиц — 7–14 дней; еда пресная, Бальзам и квасы не пьют, обед и ужин — растительные."}, {"q": "Что Болотов считал причиной холециститов и камней?", "options": ["Жирную еду", "Незакрытый привратник", "Холод", "Сладкое"], "correct": 1, "explanation": "Поэтому сначала восстанавливают желудок."}, {"q": "Сколько недель сначала восстанавливают желудок и кишку при камнях?", "options": ["Один день", "3 недели: квас на чистотеле, Бальзам, жмых", "Полгода", "Не восстанавливают"], "correct": 1, "explanation": "Потом — сок чёрной редьки, потом — желчь птиц."}, {"q": "Что, по Болотову, растворяет камни в желчном пузыре?", "options": ["Растительное масло", "Сок и жмых чёрной редьки, потом желчь птиц", "Уксус", "Лимон"], "correct": 1, "explanation": "Камни — щелочные соли, и растворяют их щелочами: «подобное растворяется подобным»."}, {"q": "С какой дозы начинают сок чёрной редьки?", "options": ["Со стакана", "С 1 ч. л. через 30–40 минут после еды; боль терпимая — до 2 ст. л., боли нет — до ½ стакана", "С литра", "С капли раз в неделю"], "correct": 1, "explanation": "Это сильное желчегонное: в начале курса может болеть печень."}, {"q": "Заболела печень на соке редьки. Что делать?", "options": ["Бросить всё", "Водяную грелку на печень; боль терпимая — продолжать", "Выпить больше", "Холод на живот"], "correct": 1, "explanation": "«Обычно боль ощущается только в начале процедур, потом состояние нормализуется»."}, {"q": "Какая еда в недели сока редьки и желчи птиц?", "options": ["Острая и кислая", "Пресная: соль на язык не брать, без уксуса, острого, сельди и кислых пар", "Только мясо", "Голод"], "correct": 1, "explanation": "Бальзам и квасы в эти недели не пьют: кислое нейтрализует щелочные средства."}, {"q": "Сколько капель желчи птиц в сутки — самое большее?", "options": ["Сколько хочется", "Не больше 40 капель, курс 7–14 дней", "Стакан", "Одна капля в месяц"], "correct": 1, "explanation": "По 2 капли в хлебном шарике, 2–5 шариков через 30–40 минут после еды."}, {"q": "Когда снова начинают Бальзам и квасы после курса?", "options": ["Сразу после сока", "После курса желчи птиц и ещё 1–2 недель растительной еды", "Никогда", "Через год"], "correct": 1, "explanation": "Потом организм снова «окисляют» квасами."}, {"q": "Можно ли Вермидол при камнях?", "options": ["Да", "Нет — при камнях вместо него курс чёрной редьки", "Только с соком", "Двойную дозу"], "correct": 1, "explanation": "Вермидол — когда камней нет."}, {"q": "Сок петрушки при холецистите — как?", "options": ["Стаканами", "2–3 ст. л. через 20–30 минут после еды; хранить не дольше суток", "Натощак литр", "Не пить"], "correct": 1, "explanation": "Корень петрушки — не при камнях в почках."}, {"q": "Как есть, если желчного пузыря нет?", "options": ["Раз в день много", "Понемногу 4–6 раз в день; жмых 30 шариков натощак месяц; щепотка соли сразу после еды", "Только жидкое", "Голодать"], "correct": 1, "explanation": "Без пузыря желчь течёт постоянно; лишнюю собирает жмых. Сок редьки и желчь птиц не нужны."}, {"q": "«Выгонять камни» растительным маслом — можно?", "options": ["Да, стаканом", "Нет — так не делаем", "Только оливковым", "Только на ночь"], "correct": 1, "explanation": "Это опасно и в системе не используется."}, {"q": "Сильная боль справа не проходит, желтуха, тёмная моча, температура. Что делать?", "options": ["Терпеть", "Сок редьки, желчь птиц и другие соки прекратить — камень мог сдвинуться, это срочно", "Выпить ещё сока", "Грелку на ночь"], "correct": 1, "explanation": "Помощь нужна сразу."}], "next": {"title": "Поджелудочная и панкреатит: как её разгрузить", "url": "urok-23.html#urok"}},N=22,READY={"1": "index.html", "2": "urok-2.html", "3": "urok-3.html", "4": "urok-4.html", "5": "urok-5.html", "6": "urok-6.html", "7": "urok-7.html", "8": "urok-8.html", "9": "urok-9.html", "10": "urok-10.html", "11": "urok-11.html", "12": "urok-12.html", "13": "urok-13.html", "14": "urok-14.html", "15": "urok-15.html", "16": "urok-16.html", "17": "urok-17.html", "18": "urok-18.html", "19": "urok-19.html", "20": "urok-20.html", "21": "urok-21.html", "22": "urok-22.html", "23": "urok-23.html", "24": "urok-24.html", "25": "urok-25.html", "26": "urok-26.html", "27": "urok-27.html"},MINS=11,TITLES=["Цель системы", "Откуда болезни", "Что мешает телу обновляться", "Как заставить желудок работать в полную силу", "Почему больной орган сам не выздоравливает и как ему помочь", "Почему крокодил не болеет и как из этого появился Бальзам", "Как щепотка соли помогает от изжоги, вздутия и простуды", "Домашний квас на травах: как поставить и что он даёт", "Квашеные овощи против вздутия и тяжести в животе", "Горькое и острое — для поджелудочной, печени и сахара", "Еда без диет: что есть, на чём жарить и чего избегать", "В каком порядке есть и с чем, чтобы не было тяжести", "Пропотеть и прогреться: баня и ванна для почек, сердца и суставов", "Как вернуть коже молодость солью, Бальзамом и уксусом", "Распорядок на каждый день и 15 признаков, что вам становится лучше", "Почему изжога не от лишней кислоты и как от неё избавиться", "Запор без слабительных: как помочь кишке работать самой", "Понос и «дисбактериоз»: как вернуть кишке порядок", "Колит: как успокоить кишку едой, квасом и солью", "Почему приживаются паразиты и как не оставить им места", "Как помочь печени: еда, травы и чего избегать", "Камни в желчном пузыре: откуда берутся и что делать", "Поджелудочная и панкреатит: как её разгрузить", "Сахар в крови: что есть и пить, чтобы он снижался", "Жгут и немеют ноги при диабете: как помочь стопам", "Как похудеть без голода: что меняет порядок еды", "Щитовидка работает слабо: как помочь ей усваивать йод", "Сердце и сосуды", "Почки и суставы", "Кожа и нервы", "Лёгкие, женское и мужское, зубы, глаза", "Почему не как в больнице"];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function best(k){return store('bolotov-l'+k)||0}
 function passed(k){return best(k)>=12}
