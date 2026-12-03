@@ -2814,7 +2814,7 @@ document.querySelectorAll('.w-links38').forEach(function(w){
   var out=w.querySelector('[data-out]');
   var D={salt:'Соль. Нерв, по Болотову, работает на солях крови. Что делать: щепотка соли через 30 минут после еды, до 5 раз в день.',
          st:'Желудок. Потрясения нарушают работу желудка, а через него, по Болотову, лечатся почти все болезни. Что делать: Бальзам к каждой еде.',
-         skin:'Кожа. Нервы и кожа вырастают из одного слоя клеток. Что делать: вечером — мелкая соль на кожу головы, лицо и тело; при головной боли — разведённый уксус на голову.'};
+         skin:'Кожа. У зародыша нервы и кожа вырастают из одного слоя клеток. Что делать: вечером — мелкая соль на кожу головы, лицо и тело; при головной боли — разведённый уксус на голову.'};
   w.querySelectorAll('.l8-row button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('.l8-row button').forEach(function(z){z.classList.toggle('on',z===b)});out.textContent=D[b.dataset.k]})});
 });
 document.querySelectorAll('.w-evening38').forEach(function(w){
@@ -2823,7 +2823,7 @@ document.querySelectorAll('.w-evening38').forEach(function(w){
   function set(H){list.innerHTML='';
     [[t(H-2,0),'Ванна 40–42 °C, 10–15 минут: с отваром овсяной соломы или солевая'],
      [t(H-2,20),'Мелкая соль на кожу головы, лицо (не около глаз) и тело; тёплое бельё'],
-     [t(H-2,25),'Чай с ложкой яблочного уксуса и перебродившим лимоном с мёдом; прополоскать рот'],
+     [t(H-2,25),'Стакан чая: 1 ч. л. яблочного уксуса и 1–2 ч. л. перебродившего лимона с мёдом; прополоскать рот'],
      [t(H-1,0),'Тело остывает изнутри — спокойные дела'],
      [t(H,0),'Сон. Проснулись ночью — 2 ст. л. того же чая']].forEach(function(r,i){
       var li=document.createElement('li');if(i===4)li.className='sleep';li.style.animationDelay=(i*.08)+'s';li.innerHTML='<b>'+r[0]+'</b><span>'+r[1]+'</span>';list.appendChild(li)})}
